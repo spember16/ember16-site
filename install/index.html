@@ -36,12 +36,12 @@ details p { margin: 0 0 16px; color: var(--muted); max-width: 64ch; }
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a href="../index.html" aria-label="EMBER16 home"><img class="logo" src="../img/logo.png" alt="EMBER16"></a>
+  <a href="../" aria-label="EMBER16 home"><img class="logo" src="../img/logo.png" alt="EMBER16"></a>
   <nav class="nav-links" aria-label="Site">
-    <a class="l" href="../index.html#features">Features</a>
-    <a class="l" href="../manual/index.html">Manual</a>
-    <a class="l" href="index.html" aria-current="page">Install</a>
-    <a class="l cta" href="../build/index.html">Download</a>
+    <a class="l" href="../#features">Features</a>
+    <a class="l" href="../manual/">Manual</a>
+    <a class="l" href="./" aria-current="page">Install</a>
+    <a class="l cta" href="../build/">Download</a>
   </nav>
 </div></header>
 
@@ -54,7 +54,7 @@ details p { margin: 0 0 16px; color: var(--muted); max-width: 64ch; }
   <div class="need panel">
     <div><span>A TORAIZ SP-16 on the stock 1.60 software.</span></div>
     <div><span>A USB stick or SSD formatted as FAT32. On a Mac: Disk Utility › Erase › MS-DOS (FAT), Master Boot Record.</span></div>
-    <div><span>The full package or your own, from the <a href="../build/index.html">download page</a>.</span></div>
+    <div><span>The full package or your own, from the <a href="../build/">download page</a>.</span></div>
   </div>
 
   <h2>Install</h2>
@@ -76,7 +76,7 @@ details p { margin: 0 0 16px; color: var(--muted); max-width: 64ch; }
   <details><summary>Is it safe for my unit?</summary><p>EMBER16 starts from the stick through the update mechanism the SP-16 already has for USB sticks. It never writes to the unit's system memory, and it only ever stops the stock software the safe way. If anything goes wrong while starting, the unit's own software comes back.</p></details>
   <details><summary>How do I go back to stock?</summary><p>Pull the stick out, or press BACK twice in the boot menu. Switching the unit off and on without the stick always starts the stock software.</p></details>
   <details><summary>Will my projects still work on stock?</summary><p>Yes. Projects saved in EMBER16 open on the stock software, which plays what it knows: bars 1-4 of long patterns, every track at the pattern's length, one bus effect. Our extras are kept in a file next to the project and come back the next time EMBER16 opens it.</p></details>
-  <details><summary>What is different from stock?</summary><p>See <a href="../manual/index.html#whats-new">What's new</a> in the manual: every new and changed function, chapter by chapter. Two defaults differ: MUTE / SOLO MEMORY is PATTERN and MIDI IN TO MIDI TRACKS is ON. Both can be set back in UTILITY.</p></details>
+  <details><summary>What is different from stock?</summary><p>See <a href="../manual/#whats-new">What's new</a> in the manual: every new and changed function, chapter by chapter. Two defaults differ: MUTE / SOLO MEMORY is PATTERN and MIDI IN TO MIDI TRACKS is ON. Both can be set back in UTILITY.</p></details>
   <details><summary>Can it start without the stick?</summary><p>Not yet. Starting from the unit's own storage needs a one-time launcher update that is still in testing. It will come in a later release.</p></details>
   <details><summary>Something went wrong. What do I send?</summary><p>On the stick: <code>sp16app-data/sp16app.log</code>, <code>sp16app-data/sp16app.log.1</code> and <code>bootmenu.log</code>. Note what you did just before, and the time.</p></details>
   <details><summary>USB MASS STORAGE mode doesn't work</summary><p>It is not in EMBER16 yet. To copy files from a computer to the internal memory, quit to the boot menu and use the unit's own software, or use the FILES app with a stick.</p></details>
@@ -84,7 +84,7 @@ details p { margin: 0 0 16px; color: var(--muted); max-width: 64ch; }
 
 <footer class="foot"><div class="wrap">
   <p>EMBER16 is an independent app. It is not made, sold or endorsed by Pioneer DJ or AlphaTheta. TORAIZ, SP-16 and Pioneer DJ are trademarks of their owners.</p>
-  <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../manual/index.html">Manual</a><a href="../build/index.html">Download</a></nav>
+  <nav aria-label="Footer"><a href="../">Home</a><a href="../manual/">Manual</a><a href="../build/">Download</a></nav>
 </div></footer>
 </body>
 </html>
