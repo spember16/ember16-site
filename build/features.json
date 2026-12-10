@@ -1,0 +1,36 @@
+{
+  "comment": "[package] The feature switches and starting settings a custom package may set (docs/CUSTOM_PACKAGE.md). Must match juce/app/Features.h: tools/package_test.sh checks it. The builder page reads this file.",
+  "features": [
+    { "key": "about",         "label": "ABOUT page",                  "required": true,  "needs": [] },
+    { "key": "files",         "label": "FILES app",                   "required": false, "needs": [] },
+    { "key": "midiImport",    "label": "MIDI file import",            "required": false, "needs": ["files"] },
+    { "key": "chop",          "label": "CHOP app",                    "required": false, "needs": [] },
+    { "key": "chopFromFiles", "label": "CHOP from FILES",             "required": false, "needs": ["files", "chop"] },
+    { "key": "extraFx",       "label": "Our extra effects",           "required": false, "needs": [] },
+    { "key": "extraFxMod",    "label": "Modulation of extra effects", "required": false, "needs": ["extraFx"] },
+    { "key": "grain",         "label": "GRAIN + WAVE stretch",        "required": false, "needs": [] },
+    { "key": "grainMod",      "label": "GRAIN modulation",            "required": false, "needs": ["grain"] },
+    { "key": "midiFx",        "label": "MIDI FX",                     "required": false, "needs": [] },
+    { "key": "freeze",        "label": "FREEZE TO PATTERN",           "required": false, "needs": ["midiFx"] },
+    { "key": "masterKey",     "label": "MASTER KEY",                  "required": false, "needs": [] },
+    { "key": "followKey",     "label": "Tracks follow the key",       "required": false, "needs": ["masterKey"] },
+    { "key": "motion",        "label": "MOTION RECORD",               "required": false, "needs": [] },
+    { "key": "motionMixer",   "label": "Motion on the MIXER",         "required": false, "needs": ["motion"] },
+    { "key": "follow",        "label": "Follow actions",              "required": false, "needs": [] },
+    { "key": "pluginTracks",  "label": "PLUGIN tracks",               "required": false, "needs": [] },
+    { "key": "pluginFx",      "label": "PLUGIN FX",                   "required": false, "needs": [] }
+  ],
+  "defaults": [
+    { "key": "syncSource",          "values": ["INTERNAL", "PRO DJ LINK", "DIN MIDI", "USB MIDI", "ABLETON LINK"] },
+    { "key": "audioCores",          "values": ["1 CORE", "BACKUP", "ALL CORES"] },
+    { "key": "waveformStyle",       "values": ["TWO TONE", "STOCK"] },
+    { "key": "gpuGraphics",         "values": ["AUTO", "ON", "OFF"] },
+    { "key": "muteMemory",          "values": ["PATTERN", "SCENE"] },
+    { "key": "sampleLoading",       "values": ["ALL AT OPEN", "ON DEMAND"] },
+    { "key": "touchButtonResponse", "values": ["ON RELEASE", "ON TOUCH"] },
+    { "key": "cpuMeter",            "values": ["ON", "OFF"] },
+    { "key": "animatedFxIcons",     "values": ["ON", "OFF"] },
+    { "key": "midiInToMidiTracks",  "values": ["ON", "OFF"] },
+    { "key": "theme",  "values": ["STOCK", "EMBER", "NIGHT", "CONTRAST"] }
+  ]
+}

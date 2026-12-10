@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Install EMBER16</title>
+<meta name="description" content="How to put EMBER16 on a USB stick and start it on your TORAIZ SP-16, and how to go back to stock.">
+<meta property="og:title" content="Install EMBER16"><meta property="og:image" content="https://ember16.com/img/link-preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../site.css">
+<style>
+/* A reading page: numbered install steps, then questions that open in place. */
+.page { max-width: 820px; padding-block: 40px 20px; }
+.page h1 { font-size: clamp(42px, 7vw, 72px); font-weight: 700; text-transform: uppercase; margin: 0 0 14px; }
+.page > p.lead { color: var(--muted); font-size: 19px; margin: 0 0 34px; max-width: 60ch; }
+.page h2 { font-size: 34px; font-weight: 700; margin: 46px 0 16px; }
+.need { padding: 18px 22px; display: grid; gap: 8px; }
+.need div { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; }
+.need div::before { content: "✓"; color: var(--accent-ink); font-weight: 700; }
+ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 12px; }
+ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 18px 20px; }
+ol.steps > li::before { content: counter(s); width: 34px; height: 34px; border-radius: 9px; background: var(--raise); color: var(--accent-ink); font: 600 16px/34px var(--f-mono); text-align: center; }
+ol.steps b { display: block; font: 700 22px/1.2 var(--f-display); margin-bottom: 4px; }
+ol.steps p { margin: 0; color: var(--muted); }
+kbd { font: 600 14px var(--f-body); padding: 1px 7px; border: 1px solid var(--line); border-radius: 5px; background: var(--raise); color: var(--fg); }
+details { border-top: 1px solid var(--line); }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; list-style: none; padding: 16px 36px 16px 0; position: relative; font: 700 22px/1.25 var(--f-display); }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 4px; top: 14px; color: var(--accent-ink); font: 500 24px var(--f-mono); }
+details[open] summary::after { content: "–"; }
+details p { margin: 0 0 16px; color: var(--muted); max-width: 64ch; }
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a href="../index.html" aria-label="EMBER16 home"><img class="logo" src="../img/logo.png" alt="EMBER16"></a>
+  <nav class="nav-links" aria-label="Site">
+    <a class="l" href="../index.html#features">Features</a>
+    <a class="l" href="../manual/index.html">Manual</a>
+    <a class="l" href="index.html" aria-current="page">Install</a>
+    <a class="l cta" href="../build/index.html">Build your package</a>
+  </nav>
+</div></header>
+
+<main class="wrap page">
+  <p class="eyebrow">Install</p>
+  <h1>Put EMBER16 on a stick</h1>
+  <p class="lead">EMBER16 runs from a USB stick. Nothing on your SP-16 is flashed or replaced, and pulling the stick brings back the unit's own software.</p>
+
+  <h2>What you need</h2>
+  <div class="need panel">
+    <div><span>A TORAIZ SP-16 on the stock 1.60 software.</span></div>
+    <div><span>A USB stick or SSD formatted as FAT32. On a Mac: Disk Utility › Erase › MS-DOS (FAT), Master Boot Record.</span></div>
+    <div><span>Your package from the <a href="../build/index.html">package builder</a>.</span></div>
+  </div>
+
+  <h2>Install</h2>
+  <ol class="steps">
+    <li class="panel"><div><b>Copy the package</b><p>Unzip it and copy everything inside to the top level of the stick: <code>autoexec.bin</code>, <code>bootmenu.conf</code>, the <code>apps</code> folder and the rest. Eject the stick properly.</p></div></li>
+    <li class="panel"><div><b>Switch on without the stick</b><p>Switch the SP-16 on with the power switch on the rear panel and wait for its HOME screen.</p></div></li>
+    <li class="panel"><div><b>Plug the stick in</b><p>After a few seconds the Ember16 boot screen appears and EMBER16 starts by itself. While your project loads, the pads light up one by one.</p></div></li>
+    <li class="panel"><div><b>Play</b><p>The first start opens your last project. Start with the speakers turned down the first time.</p></div></li>
+  </ol>
+
+  <h2>The boot menu</h2>
+  <ol class="steps">
+    <li class="panel"><div><b>Hold <kbd>MODE</kbd> while you plug the stick in</b><p>Keep holding until the Ember16 boot screen shows. The menu appears instead of starting EMBER16 straight away.</p></div></li>
+    <li class="panel"><div><b>Choose</b><p>Turn the rotary selector to choose, push it or press <kbd>PLAY</kbd> to start. Press <kbd>BACK</kbd> twice for the unit's own software.</p></div></li>
+    <li class="panel"><div><b>Quit EMBER16</b><p>Hold <kbd>SHIFT</kbd> + <kbd>BACK</kbd> for 2 seconds. It asks first if the project has unsaved changes.</p></div></li>
+  </ol>
+
+  <h2>Questions</h2>
+  <details><summary>Is it safe for my unit?</summary><p>EMBER16 starts from the stick through the update mechanism the SP-16 already has for USB sticks. It never writes to the unit's system memory, and it only ever stops the stock software the safe way. If anything goes wrong while starting, the unit's own software comes back.</p></details>
+  <details><summary>How do I go back to stock?</summary><p>Pull the stick out, or press BACK twice in the boot menu. Switching the unit off and on without the stick always starts the stock software.</p></details>
+  <details><summary>Will my projects still work on stock?</summary><p>Yes. Projects saved in EMBER16 open on the stock software, which plays what it knows: bars 1-4 of long patterns, every track at the pattern's length, one bus effect. Our extras are kept in a file next to the project and come back the next time EMBER16 opens it.</p></details>
+  <details><summary>What is different from stock?</summary><p>See <a href="../manual/index.html#whats-new">What's new</a> in the manual: every new and changed function, chapter by chapter. Two defaults differ: MUTE / SOLO MEMORY is PATTERN and MIDI IN TO MIDI TRACKS is ON. Both can be set back in UTILITY.</p></details>
+  <details><summary>Can it start without the stick?</summary><p>Not yet. Starting from the unit's own storage needs a one-time launcher update that is still in testing. It will come in a later release.</p></details>
+  <details><summary>Something went wrong. What do I send?</summary><p>On the stick: <code>sp16app-data/sp16app.log</code>, <code>sp16app-data/sp16app.log.1</code> and <code>bootmenu.log</code>. Note what you did just before, and the time.</p></details>
+  <details><summary>USB MASS STORAGE mode doesn't work</summary><p>It is not in EMBER16 yet. To copy files from a computer to the internal memory, quit to the boot menu and use the unit's own software, or use the FILES app with a stick.</p></details>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>EMBER16 is an independent app. It is not made, sold or endorsed by Pioneer DJ or AlphaTheta. TORAIZ, SP-16 and Pioneer DJ are trademarks of their owners.</p>
+  <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../manual/index.html">Manual</a><a href="../build/index.html">Build</a></nav>
+</div></footer>
+</body>
+</html>

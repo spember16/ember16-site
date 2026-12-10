@@ -4,58 +4,244 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EMBER16</title>
-<meta name="description" content="EMBER16: new life for your TORAIZ SP-16. An independent app with the stock look and workflow, and a lot more. Coming soon.">
+<meta name="description" content="EMBER16: new life for your TORAIZ SP-16. An independent app with the stock look and workflow, plus a third effect slot, MIDI FX, a synth picker, longer patterns and much more. Runs from a USB stick.">
 <meta property="og:title" content="EMBER16: new life for your SP-16">
-<meta property="og:description" content="An independent app for the TORAIZ SP-16. Coming soon.">
+<meta property="og:description" content="An independent app for the TORAIZ SP-16. Runs from a USB stick. Coming soon.">
 <meta property="og:image" content="https://ember16.com/img/link-preview.png">
 <meta property="og:url" content="https://ember16.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="site.css">
 <style>
-/* One screen: the start-up animation beside the message. Single dark look (the brand's charcoal + ember). */
-:root { --bg: #121316; --fg: #eeeae3; --muted: #969aa2; --line: #2c2f35; --accent: #e8622c; --on-accent: #15171b;
-  --f-display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif; --f-body: "Barlow", "Helvetica Neue", Arial, sans-serif; color-scheme: dark; }
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: radial-gradient(ellipse at 30% 40%, #2b1a11 0%, #121316 62%) fixed, #121316; color: var(--fg); font: 18px/1.55 var(--f-body); -webkit-font-smoothing: antialiased; }
-main { flex: 1; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 520px); gap: clamp(28px, 6vw, 80px); align-items: center; justify-content: center;
-  padding: max(32px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); }
-video { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 14px; border: 1px solid var(--line); background: #15171b; display: block; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
-.logo { width: min(320px, 80%); height: auto; display: block; margin-bottom: 26px; }
-h1 { font: 700 clamp(48px, 7vw, 80px)/0.98 var(--f-display); text-transform: uppercase; letter-spacing: .01em; margin: 0 0 18px; text-wrap: balance; }
-h1 em { font-style: normal; color: var(--accent); }
-.lead { color: var(--muted); max-width: 46ch; margin: 0 0 26px; }
-.soon { display: inline-block; font: 700 22px/1 var(--f-display); letter-spacing: .3em; color: var(--accent); padding-bottom: 8px; border-bottom: 3px solid var(--accent); margin-bottom: 30px; }
+/* Home: the start-up screen as the hero (pads fill, pad 16 catches), then what EMBER16 adds, then how to get it. */
+.hero { position: relative; overflow: hidden; background: radial-gradient(ellipse 70% 80% at 28% 45%, #2b1a11 0%, rgba(18,19,22,0) 70%), var(--bg); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 6vw, 80px); align-items: center; padding-block: clamp(36px, 7vw, 96px) clamp(40px, 7vw, 100px); }
+.stage { position: relative; aspect-ratio: 1; width: 100%; max-width: 440px; justify-self: center; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero h1 { font-size: clamp(54px, 9vw, 112px); font-weight: 700; text-transform: uppercase; line-height: .94; margin: 0 0 22px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lead { font-size: 20px; color: var(--muted); max-width: 46ch; margin: 0 0 28px; }
+.wm { width: min(300px, 70%); height: auto; display: block; margin: 0 0 26px; }
+.soon { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0 0 30px; }
+.soon b { font: 700 20px/1 var(--f-display); letter-spacing: .3em; color: var(--accent); padding-bottom: 7px; border-bottom: 3px solid var(--accent); }
+.soon span { color: var(--muted); font-size: 16px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.btn { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 22px; border-radius: 10px; font: 600 17px var(--f-body); text-decoration: none; }
-.btn-p { background: var(--accent); color: var(--on-accent); }
-.btn-p:hover { filter: brightness(1.08); }
-.btn-s { border: 1px solid var(--line); color: var(--fg); }
-.btn-s:hover { border-color: var(--accent); }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 18px max(16px, env(safe-area-inset-right, 0px)) max(22px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); text-align: center; }
-footer p { margin: 0 auto 4px; max-width: 80ch; }
-@media (max-width: 860px) { main { grid-template-columns: minmax(0, 520px); } .vid { order: 2; } .logo { margin-inline: 0; } }
-@media (prefers-reduced-motion: reduce) { video { display: none; } .vid::after { content: ""; display: block; aspect-ratio: 4 / 5; border-radius: 14px; background: url(media/coming-soon-poster.jpg) center / cover; } }
+
+.band { padding-block: clamp(56px, 8vw, 100px); border-top: 1px solid var(--line); }
+.band h2 { font-size: clamp(36px, 5vw, 56px); font-weight: 700; text-transform: uppercase; margin: 0 0 16px; }
+.band .intro { color: var(--muted); max-width: 60ch; margin: 0 0 40px; font-size: 19px; }
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pillar { padding: 22px 22px 20px; }
+.pillar h3 { font-size: 26px; font-weight: 700; margin: 0 0 8px; }
+.pillar p { margin: 0; color: var(--muted); font-size: 17px; }
+.pillar .k { font: 500 13px var(--f-mono); color: var(--accent-ink); display: block; margin-bottom: 10px; }
+
+.feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 5vw, 64px); align-items: center; padding-block: 34px; }
+.feat + .feat { border-top: 1px solid var(--line); }
+.feat:nth-child(even) .shot { order: -1; }
+.feat h3 { font-size: clamp(30px, 4vw, 42px); font-weight: 700; margin: 0 0 12px; }
+.feat p { color: var(--muted); margin: 0 0 12px; max-width: 54ch; }
+.feat ul { margin: 0; padding-left: 1.1em; color: var(--fg); }
+.feat li { margin-bottom: 4px; }
+.feat li::marker { color: var(--accent); }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.45); background: #000; }
+.shot figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+
+.more { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 34px; }
+.more div { padding: 18px 20px; }
+.more h4 { font: 700 20px/1.15 var(--f-display); margin: 0 0 6px; }
+.more p { margin: 0; font-size: 16px; color: var(--muted); }
+
+.steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: s; }
+.steps3 > div { padding: 22px; counter-increment: s; }
+.steps3 > div::before { content: counter(s); display: block; width: 34px; height: 34px; border-radius: 9px; background: var(--raise); color: var(--accent-ink); font: 600 16px/34px var(--f-mono); text-align: center; margin-bottom: 14px; }
+.steps3 h3 { font-size: 24px; margin: 0 0 6px; }
+.steps3 p { margin: 0; color: var(--muted); font-size: 17px; }
+
+.builder { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 60px); align-items: center; }
+.ini { padding: 18px 20px; font: 13px/1.7 var(--f-mono); color: var(--muted); white-space: pre; overflow-x: auto; }
+.ini b { color: var(--accent-ink); font-weight: 500; }
+.ini i { font-style: normal; color: var(--fg); }
+
+.teaser { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(24px, 5vw, 60px); align-items: center; }
+.teaser video { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 12px; border: 1px solid var(--line); background: #15171b; display: block; }
+
+@media (max-width: 900px) {
+  .hero .wrap, .feat, .builder, .teaser { grid-template-columns: minmax(0, 1fr); }
+  .feat:nth-child(even) .shot { order: 0; }
+  .stage { max-width: 300px; justify-self: start; }
+  .pillars, .steps3 { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
+<header class="nav"><div class="wrap">
+  <a href="index.html" aria-label="EMBER16 home"><img class="logo" src="img/logo.png" alt="EMBER16"></a>
+  <nav class="nav-links" aria-label="Site">
+    <a class="l" href="#features">Features</a>
+    <a class="l" href="manual/index.html">Manual</a>
+    <a class="l" href="install/index.html">Install</a>
+    <a class="l cta" href="build/index.html">Build your package</a>
+  </nav>
+</div></header>
+
 <main>
-  <div class="vid"><video src="media/coming-soon.mp4" poster="media/coming-soon-poster.jpg" autoplay muted loop playsinline aria-label="The EMBER16 start-up: the pads light one by one and pad 16 catches like a coal"></video></div>
-  <div>
-    <img class="logo" src="img/logo.png" alt="EMBER16">
-    <h1>New life for your <em>SP-16</em></h1>
-    <p class="lead">EMBER16 is an independent app for the TORAIZ SP-16. The stock look and workflow you know, plus three effect slots, a SYNTH picker for your MIDI gear, longer patterns, grain and wave playback, motion recording and much more. It runs from a USB stick; nothing is flashed.</p>
-    <span class="soon">COMING SOON</span>
-    <div class="actions">
-      <a class="btn btn-p" href="manual/">Read the manual</a>
-      <a class="btn btn-s" href="manual/#whats-new">What's new vs stock</a>
+<section class="hero">
+  <div class="wrap">
+    <div class="stage" aria-hidden="true"><canvas id="pads"></canvas></div>
+    <div>
+      <img class="wm" src="img/logo.png" alt="">
+      <h1>New life for your <em>SP-16</em></h1>
+      <p class="lead">EMBER16 is an independent app for the TORAIZ SP-16. It keeps the look, the workflow and the projects you know, and adds the things you wished it had.</p>
+      <div class="soon"><b>COMING SOON</b><span>Preview edition, December 2026</span></div>
+      <div class="actions"><a class="btn btn-p" href="build/index.html">Build your package</a><a class="btn btn-s" href="manual/index.html">Read the manual</a></div>
     </div>
   </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <p class="eyebrow">The SP-16 you know</p>
+  <h2>Nothing to unlearn</h2>
+  <p class="intro">Every page is drawn from your unit's own graphics and works the way the stock 1.60 software does. What is new is marked NEW in the manual, so you always know where you are.</p>
+  <div class="pillars">
+    <div class="pillar panel"><span class="k">STOCK LOOK</span><h3>Same screens, same feel</h3><p>HOME, TRACK MENU, the pads, the step keys and the touch strip work as on stock. New pages follow the same style.</p></div>
+    <div class="pillar panel"><span class="k">STOCK PROJECTS</span><h3>Your projects open here</h3><p>Projects made on the stock software open in EMBER16, and projects saved here open on stock. Our extras are kept in a separate file next to the project.</p></div>
+    <div class="pillar panel"><span class="k">NOTHING FLASHED</span><h3>Runs from a USB stick</h3><p>Plug the stick in and EMBER16 starts. Pull it out and the unit runs its own software again. Nothing on the unit is replaced.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="features"><div class="wrap">
+  <p class="eyebrow">What EMBER16 adds</p>
+  <h2>More of everything</h2>
+  <p class="intro">A third effect slot, MIDI effects, longer patterns, granular playback, motion recording and a lot more, all inside the SP-16's own workflow.</p>
+
+  <div class="feat">
+    <div><h3>Three effects per track, ten new ones</h3>
+      <p>FX1, FX2 and a new FX3 on every track, any effect on the MASTER and SEND bus, and both bus effects at once.</p>
+      <ul><li>REVERB, TAPE ECHO, RING MOD, TREMOLO, AUTO PAN, AUTO WAH</li><li>LIMITER, CHANNEL EQ, PARAMETRIC EQ, TRANSIENT</li><li>Effect pages that move with the sound: reverb ripples, a delay corridor, a tape loop</li></ul></div>
+    <figure class="shot"><img src="img/shots/fx_tapeecho.png" alt="The TAPE ECHO page with its tape loop" loading="lazy" width="800" height="480"><figcaption>TAPE ECHO: each hit travels the tape from REC to PLAY.</figcaption></figure>
+  </div>
+  <div class="feat">
+    <div><h3>Pick your synth</h3>
+      <p>On a MIDI track, tap SYNTH and choose your instrument from 400+ synths. Its most useful parameters land on the knobs straight away, filter cutoff and resonance first.</p>
+      <ul><li>Four CC pages, 14-bit CC and NRPN, parameters by name</li><li>DRUM MAP for drum machines, MIDI file import</li><li>MIDI MIXER: VOLUME, PAN, SEND and MUTE sent to your synth</li></ul></div>
+    <figure class="shot"><img src="img/shots/midi_hub.png" alt="The TRACK MENU of a MIDI track with the SYNTH button" loading="lazy" width="800" height="480"><figcaption>A MIDI track's TRACK MENU: SYNTH sits next to SELECT CH.</figcaption></figure>
+  </div>
+  <div class="feat">
+    <div><h3>MIDI FX</h3>
+      <p>Three note effects on every MIDI and AS-1 track: ARP, NOTE ECHO, RATCHET and more. They work on steps, pads, chords and MIDI IN, and FREEZE TO PATTERN writes what they play into the pattern.</p></div>
+    <figure class="shot"><img src="img/shots/mfx_page_echo.png" alt="The NOTE ECHO MIDI effect page" loading="lazy" width="800" height="480"><figcaption>NOTE ECHO: repeats with feedback and pitch steps in the key.</figcaption></figure>
+  </div>
+  <div class="feat">
+    <div><h3>Record every move</h3>
+      <p>With REC on, knob moves, controller CCs and the touch strip are recorded into the pattern and play back smoothly. The MOTION page shows each recording and clears it.</p></div>
+    <figure class="shot"><img src="img/shots/motionrec_ours_ui_motion_page.png" alt="The MOTION page with recorded movements" loading="lazy" width="800" height="480"><figcaption>MOTION RECORD: what you moved, per step.</figcaption></figure>
+  </div>
+  <div class="feat">
+    <div><h3>Grains and wavetables</h3>
+      <p>Two new TIME STRETCH modes: GRAIN turns a sample into a cloud of grains, WAVE plays it as a wavetable. Both knobs can be moved by the LFO, the envelope and aftertouch.</p></div>
+    <figure class="shot"><img src="img/shots/home_grain.png" alt="HOME with a GRAIN track" loading="lazy" width="800" height="480"><figcaption>A GRAIN track on HOME.</figcaption></figure>
+  </div>
+
+  <div class="more">
+    <div class="panel"><h4>Bigger songs</h4><p>Patterns up to 16 bars, a different length per track, banks A-D with 64 scenes, follow actions.</p></div>
+    <div class="panel"><h4>CHOP</h4><p>Slice long recordings by hand, by transients, by BPM grid or into equal parts, then make a kit.</p></div>
+    <div class="panel"><h4>FILES</h4><p>A file manager for internal storage and the whole stick, with preview, ZERO SNAP, TRIM and NORMALIZE.</p></div>
+    <div class="panel"><h4>Deeper modulation</h4><p>Two LFO destinations, envelope destinations, aftertouch with feel settings, MIDI keyboard pressure.</p></div>
+    <div class="panel"><h4>Step locks and more</h4><p>Lock end modes, probability on every track type, per-pattern mutes, SHIFT + step copy and paste.</p></div>
+    <div class="panel"><h4>MASTER KEY and themes</h4><p>One key for the project that SCALE tracks follow, and four screen themes from STOCK to NIGHT.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap builder">
+  <div>
+    <p class="eyebrow">Your stick, your way</p>
+    <h2>Build your package</h2>
+    <p class="intro" style="margin-bottom:28px">Choose the features you want, the settings it starts with and the synths you own. The page puts it all in one zip, right in your browser. Copy it to a USB stick and you are done.</p>
+    <a class="btn btn-p" href="build/index.html">Open the package builder</a>
+  </div>
+  <div class="ini panel" aria-label="Example package settings"><b>[defaults]</b>
+<i>theme</i>=EMBER
+<i>syncSource</i>=ABLETON LINK
+<i>audioCores</i>=ALL CORES
+
+<b>[features]</b>
+<i>midiFx</i>=on
+<i>grain</i>=on
+<i>pluginTracks</i>=off</div>
+</div></section>
+
+<section class="band" id="start"><div class="wrap">
+  <p class="eyebrow">Getting started</p>
+  <h2>Three steps</h2>
+  <p class="intro">You need a TORAIZ SP-16 on the stock 1.60 software and a USB stick formatted FAT32.</p>
+  <div class="steps3">
+    <div class="panel"><h3>Build and copy</h3><p>Make your package, unzip it and copy everything to the top level of the stick.</p></div>
+    <div class="panel"><h3>Plug it in</h3><p>Switch the SP-16 on without the stick, wait for HOME, then plug the stick in. EMBER16 starts by itself.</p></div>
+    <div class="panel"><h3>Play</h3><p>Your last project opens. Hold MODE while plugging in for the boot menu. Pull the stick to go back to stock.</p></div>
+  </div>
+  <p style="margin-top:26px"><a href="install/index.html">Full install guide and questions</a></p>
+</div></section>
+
+<section class="band"><div class="wrap teaser">
+  <video src="media/coming-soon.mp4" poster="media/coming-soon-poster.jpg" autoplay muted loop playsinline aria-label="The EMBER16 start-up animation"></video>
+  <div>
+    <p class="eyebrow">Coming soon</p>
+    <h2>The preview edition</h2>
+    <p class="intro">EMBER16 runs on real hardware and is in testing now. The manual is already here, so you can see everything it does before the release.</p>
+    <div class="actions"><a class="btn btn-s" href="manual/index.html#whats-new">What's new vs stock</a></div>
+  </div>
+</div></section>
 </main>
-<footer>
-  <p>EMBER16 is not made, sold or endorsed by Pioneer DJ or AlphaTheta. TORAIZ, SP-16 and Pioneer DJ are trademarks of their owners.</p>
-</footer>
+
+<footer class="foot"><div class="wrap">
+  <p>EMBER16 is an independent app. It is not made, sold or endorsed by Pioneer DJ or AlphaTheta. TORAIZ, SP-16 and Pioneer DJ are trademarks of their owners.</p>
+  <nav aria-label="Footer"><a href="manual/index.html">Manual</a><a href="install/index.html">Install</a><a href="build/index.html">Build</a></nav>
+</div></footer>
+
+<script>
+// The start-up screen: pads 1-15 light from the bottom left, pad 16 (top right) catches like a coal and keeps glowing.
+(() => {
+  const cv = document.getElementById("pads"), g = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const order = [12, 13, 14, 15, 8, 9, 10, 11, 4, 5, 6, 7, 0, 1, 2];
+  const sparks = Array.from({ length: 26 }, (_, k) => ({ b: 2.9 + k * 0.37, d: Math.sin(k * 12.9) , s: 0.7 + (k * 7 % 5) / 7, l: 1.6 + (k % 4) * 0.4 }));
+  let W = 0, t0 = performance.now();
+  function size() { const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = r.width; cv.width = r.width * dpr; cv.height = r.height * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  const ease = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
+  function rr(x, y, s, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, s, s, r) : g.rect(x, y, s, s); g.fill(); }
+  function frame(now) {
+    const t = still ? 6 : (now - t0) / 1000;
+    const m = W * 0.08, gap = W * 0.045, pad = (W - 2 * m - 3 * gap) / 4, r = pad * 0.16;
+    g.clearRect(0, 0, W, W);
+    const heat = t < 2.7 ? 0 : ease((t - 2.7) / 0.6) * (0.84 + 0.09 * Math.sin(t * 13) + 0.05 * Math.sin(t * 29 + 1.3) + 0.03 * Math.sin(t * 5.1));
+    for (let k = 0; k < 16; k++) {
+      const x = m + (k % 4) * (pad + gap), y = m + Math.floor(k / 4) * (pad + gap);
+      if (k === 3) continue;
+      g.fillStyle = mix([36, 38, 42], [75, 46, 33], ease((t - 0.3) / 0.16 - order.indexOf(k)));
+      rr(x, y, pad, r);
+    }
+    const cx = m + 3 * (pad + gap), cy = m;
+    if (heat > 0.01) {
+      const gr = g.createRadialGradient(cx + pad / 2, cy + pad / 2, pad * 0.2, cx + pad / 2, cy + pad / 2, pad * 1.5);
+      gr.addColorStop(0, `rgba(232,98,44,${0.55 * heat})`); gr.addColorStop(1, "rgba(232,98,44,0)");
+      g.fillStyle = gr; g.fillRect(cx - pad, cy - pad, pad * 3, pad * 3);
+    }
+    g.fillStyle = heat > 0.01 ? mix([142, 47, 18], [255, 138, 69], Math.min(1, heat)) : "rgb(36,38,42)";
+    rr(cx, cy, pad, r);
+    if (!still) for (const s of sparks) {
+      const a = (t - s.b) % 9.5; if (t < s.b || a > s.l) continue;
+      const u = a / s.l, sx = cx + pad / 2 + s.d * pad * 0.8 * u, sy = cy + pad * 0.3 - s.s * W * 0.32 * a;
+      g.fillStyle = `rgba(255,160,90,${(1 - u) * 0.9})`; g.beginPath(); g.arc(sx, sy, Math.max(0.6, W * 0.006 * (1 - u * 0.6)), 0, 7); g.fill();
+    }
+    if (!still) requestAnimationFrame(frame);
+  }
+  size(); addEventListener("resize", size); requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>

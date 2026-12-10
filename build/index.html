@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EMBER16 Package Builder</title>
+<meta name="description" content="Choose the EMBER16 features, starting settings and synth guides you want, and get one zip for your USB stick.">
+<meta property="og:title" content="EMBER16 Package Builder"><meta property="og:image" content="https://ember16.com/img/link-preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../site.css">
+<style>
+/* A workbench: choices on the left in numbered steps, a sticky "what goes on the stick" panel on the right. */
+.head { padding-block: 40px 26px; }
+.head h1 { font-size: clamp(42px, 7vw, 76px); font-weight: 700; text-transform: uppercase; margin: 0 0 12px; }
+.head p { color: var(--muted); max-width: 62ch; margin: 0; font-size: 19px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 22px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.step { padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.step h2 { font-size: 28px; font-weight: 700; display: flex; gap: 12px; align-items: baseline; }
+.step h2 .n { font: 600 15px var(--f-mono); color: var(--accent-ink); }
+.hint { margin: 0; color: var(--muted); font-size: 16px; }
+.opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+label.opt { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; min-width: 0; background: var(--bg2); }
+label.opt:hover { border-color: var(--muted); }
+label.opt:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg2)); }
+label.opt:has(input:disabled) { cursor: not-allowed; opacity: .6; }
+label.opt input { margin-top: 4px; accent-color: var(--accent); }
+.opt b { display: block; font-weight: 600; font-size: 17px; }
+.opt small { display: block; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.rows { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg2); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 11px 14px; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row.child { padding-left: 34px; background: linear-gradient(var(--line), var(--line)) 18px 0 / 2px 100% no-repeat; }
+.row .l b { font: 700 19px/1.15 var(--f-display); letter-spacing: .02em; }
+.row .l small { display: block; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.needs { color: var(--accent-ink); }
+select { font: 500 15px var(--f-body); padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); max-width: 180px; }
+.sw { position: relative; width: 46px; height: 26px; flex: none; }
+.sw input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.sw span { position: absolute; inset: 0; background: var(--raise); border: 1px solid var(--line); border-radius: 13px; transition: .15s; }
+.sw span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--muted); transition: .15s; }
+.sw input:checked + span { background: var(--accent); border-color: var(--accent); }
+.sw input:checked + span::after { left: 23px; background: #fff; }
+.sw input:disabled { cursor: not-allowed; }
+.sw input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sub2 { font: 600 13px var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 6px 0 -2px; }
+.toast { font-size: 15px; color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); border-radius: 8px; padding: 9px 12px; margin: 0; }
+.gtools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.gtools input[type=search] { flex: 1; min-width: 180px; font: 16px var(--f-body); padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg2); color: var(--fg); }
+.makers { max-height: 360px; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); }
+.maker { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; align-items: start; padding: 9px 14px; border-top: 1px solid var(--line); cursor: pointer; }
+.maker:first-child { border-top: 0; }
+.maker input { margin-top: 5px; accent-color: var(--accent); }
+.maker b { font-weight: 600; }
+.maker small { grid-column: 2; color: var(--muted); font-size: 13px; line-height: 1.4; }
+aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 78px); display: flex; flex-direction: column; gap: 14px; }
+.card { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card h3 { font-size: 22px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.size { font: 500 13px var(--f-mono); color: var(--muted); }
+pre { margin: 0; font-size: 12.5px; line-height: 1.6; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow: auto; max-height: 300px; white-space: pre; color: var(--fg); }
+.dl { width: 100%; }
+.note { font-size: 14px; color: var(--muted); margin: 0; }
+.copy { align-self: flex-start; font: 500 13px var(--f-body); padding: 6px 12px; border-radius: 7px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+.copy:hover { border-color: var(--accent); }
+ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 960px) { .grid { grid-template-columns: minmax(0, 1fr); } aside { position: static; } }
+@media (prefers-reduced-motion: reduce) { .sw span, .sw span::after { transition: none; } }
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a href="../index.html" aria-label="EMBER16 home"><img class="logo" src="../img/logo.png" alt="EMBER16"></a>
+  <nav class="nav-links" aria-label="Site">
+    <a class="l" href="../index.html#features">Features</a>
+    <a class="l" href="../manual/index.html">Manual</a>
+    <a class="l" href="../install/index.html">Install</a>
+    <a class="l cta" href="index.html" aria-current="page">Build your package</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="head">
+    <p class="eyebrow">Package builder</p>
+    <h1>Build your package</h1>
+    <p>Pick what goes on your stick. Everyone gets the same tested EMBER16; your choices go into a small settings file it reads at start. The zip is made here in your browser, and nothing you pick is sent anywhere.</p>
+  </div>
+
+  <div class="grid">
+    <div class="col">
+      <section class="step panel">
+        <h2><span class="n">01</span>Where it runs</h2>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="where" id="w-stick" value="stick" checked><span><b>From the stick</b><small>Plug the stick in and EMBER16 starts. Pull it and the unit's own software comes back.</small></span></label>
+          <label class="opt"><input type="radio" name="where" id="w-int" value="internal" disabled><span><b>Without a stick <span class="tag tag-test">later</span></b><small>Starting from the unit's own storage needs a one-time launcher update. It is still in testing and comes in a later release.</small></span></label>
+        </div>
+      </section>
+
+      <section class="step panel">
+        <h2><span class="n">02</span>Starting settings</h2>
+        <p class="hint">These only fill settings EMBER16 has not saved yet. Anything you change on the unit later always wins.</p>
+        <div class="rows" id="defaults"></div>
+      </section>
+
+      <section class="step panel">
+        <h2><span class="n">03</span>Features</h2>
+        <p class="hint">A feature you switch off is hidden from the pages and lists. Projects that already use it still open and play. Some features need others: switching one on also switches on what it needs.</p>
+        <p class="toast" id="depnote" hidden></p>
+        <div class="rows" id="features"></div>
+      </section>
+
+      <section class="step panel">
+        <h2><span class="n">04</span>Your synths</h2>
+        <p class="hint">MIDI guides name your synth's parameters on the CC pages and power the SYNTH picker. Data from midi.guide (CC BY-SA 4.0).</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="gmode" id="g-all" value="all" checked><span><b>The whole library</b><small id="g-all-s">Every synth and drum map, about 4 MB.</small></span></label>
+          <label class="opt"><input type="radio" name="gmode" id="g-pick" value="pick"><span><b>Only the makers I own</b><small>A smaller stick and a shorter SYNTH list.</small></span></label>
+          <label class="opt"><input type="radio" name="gmode" id="g-none" value="none"><span><b>None</b><small>Add your own later in apps/sp16app/MIDI/Guides.</small></span></label>
+        </div>
+        <div id="gpick" hidden>
+          <div class="gtools"><input type="search" id="gq" placeholder="Find a maker or synth" aria-label="Find a maker or synth"><span class="note" id="gcount"></span></div>
+          <div class="makers" id="makers"></div>
+        </div>
+      </section>
+
+      <section class="step panel">
+        <h2><span class="n">05</span>Plug-ins</h2>
+        <p class="hint">PLUGIN tracks and PLUGIN FX play CLAP plug-ins made for the SP-16. None are included: after copying the package, put the .clap files you download from their makers into <code>apps/sp16app/Plugins</code> on the stick.</p>
+      </section>
+    </div>
+
+    <aside>
+      <div class="card panel">
+        <h3>On the stick <span class="size" id="size"></span></h3>
+        <pre id="tree"></pre>
+      </div>
+      <div class="card panel">
+        <h3>package.ini</h3>
+        <pre id="ini"></pre>
+        <button class="copy" id="copyIni" type="button">Copy</button>
+      </div>
+      <div class="card panel">
+        <button class="btn btn-p dl" id="dl" type="button" disabled>Download package</button>
+        <p class="note">Downloads open with the release. Until then you can try your choices here and read the <a href="../manual/index.html">manual</a>.</p>
+        <ol class="how" id="how"></ol>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>EMBER16 is an independent app. It is not made, sold or endorsed by Pioneer DJ or AlphaTheta. TORAIZ, SP-16 and Pioneer DJ are trademarks of their owners.</p>
+  <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../manual/index.html">Manual</a><a href="../install/index.html">Install</a></nav>
+</div></footer>
+
+<script>
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // what each switch and setting does, in the manual's words
+  const FDESC = {
+    about: "Version and package name, for bug reports", files: "Copy, move, rename, trash, find unused samples, preview",
+    midiImport: "Put a .mid file onto a MIDI track", chop: "Slice long recordings onto pads",
+    chopFromFiles: "Open a sample in CHOP from the FILES list", extraFx: "REVERB, TAPE ECHO, RING MOD and the other new effects",
+    extraFxMod: "The LFO, envelope and aftertouch can move their knobs", grain: "Extra TIME STRETCH modes",
+    grainMod: "GRAIN and WAVE knobs as LFO, envelope and aftertouch targets", midiFx: "ARP, NOTE ECHO, RATCHET and more on MIDI tracks",
+    freeze: "Write what the MIDI FX play into the pattern", masterKey: "One key for the project, at the top of every page",
+    followKey: "SCALE tracks follow the master key", motion: "Record knob, CC and touch strip moves in REC",
+    motionMixer: "VOLUME, PAN and SEND lanes on the MIXER", follow: "NEXT, RANDOM, GOTO and more on patterns and scenes",
+    pluginTracks: "CLAP instruments as a track type", pluginFx: "A CLAP effect after FX3 on any track",
+  };
+  const DMETA = {
+    theme: ["Screen theme", "STOCK keeps the unit's colours; NIGHT also dims the pads"], syncSource: ["Sync source", "Who sets the tempo. LINK modes need a network cable"],
+    audioCores: ["Audio cores", "ALL CORES spreads the audio over the processor"], waveformStyle: ["Waveform style", ""],
+    gpuGraphics: ["GPU graphics", "AUTO tests the graphics chip at start"], muteMemory: ["Mute memory", "PATTERN = per pattern, SCENE = as stock"],
+    sampleLoading: ["Sample loading", "ON DEMAND for very big projects"], touchButtonResponse: ["Touch button response", ""],
+    cpuMeter: ["CPU meter", ""], animatedFxIcons: ["Animated FX icons", "Moving effect icons and effect pages"],
+    midiInToMidiTracks: ["MIDI IN to MIDI tracks", "Incoming notes play out on the track's channel"],
+  };
+  const [FJ, GJ] = await Promise.all([fetch("features.json").then((r) => r.json()), fetch("guides.json").then((r) => r.json())]);
+  const FEATURES = FJ.features, DEFAULTS = FJ.defaults;
+  const byK = Object.fromEntries(FEATURES.map((f) => [f.key, f]));
+  const childrenOf = (k) => FEATURES.filter((f) => (f.needs || []).includes(k));
+  const MAKERS = Object.keys(GJ);
+  const nSynth = MAKERS.reduce((a, m) => a + GJ[m].synths.length, 0), nDrum = MAKERS.reduce((a, m) => a + GJ[m].drums.length, 0);
+  $("g-all-s").textContent = `${nSynth} synths and ${nDrum} drum maps from ${MAKERS.length} makers, about 4 MB.`;
+
+  const state = { defaults: {}, features: {}, gmode: "all", makers: new Set() };
+  DEFAULTS.forEach((d) => { state.defaults[d.key] = d.key === "theme" ? "EMBER" : d.values[0]; });
+  FEATURES.forEach((f) => { state.features[f.key] = true; });
+
+  $("defaults").innerHTML = DEFAULTS.map((d) => { const [l, s] = DMETA[d.key] || [d.key, ""];
+    return `<div class="row"><div class="l"><b>${esc(l)}</b>${s ? `<small>${esc(s)}</small>` : ""}</div><select id="d-${d.key}" data-d="${d.key}" aria-label="${esc(l)}">${d.values.map((v) => `<option${v === state.defaults[d.key] ? " selected" : ""}>${esc(v)}</option>`).join("")}</select></div>`; }).join("");
+  $("features").innerHTML = FEATURES.map((f) => `<div class="row${f.needs.length ? " child" : ""}"><div class="l"><b>${esc(f.label)}</b>${f.required ? ' <span class="tag tag-req">required</span>' : ""}<small>${esc(FDESC[f.key] || "")}${f.needs.length ? ` · <span class="needs">needs ${f.needs.map((n) => esc(byK[n].label)).join(" + ")}</span>` : ""}</small></div><label class="sw"><input type="checkbox" id="f-${f.key}" data-f="${f.key}" checked${f.required ? " disabled" : ""} aria-label="${esc(f.label)}"><span></span></label></div>`).join("");
+
+  function setFeature(k, on, changed) {
+    if (state.features[k] === on) return;
+    state.features[k] = on; changed.push(byK[k].label);
+    if (on) (byK[k].needs || []).forEach((n) => setFeature(n, true, changed));
+    else childrenOf(k).forEach((c) => setFeature(c.key, false, changed));
+  }
+  function renderMakers() {
+    const q = $("gq").value.trim().toLowerCase();
+    const list = MAKERS.filter((m) => !q || m.toLowerCase().includes(q) || GJ[m].synths.some((s) => s.toLowerCase().includes(q)) || GJ[m].drums.some((s) => s.toLowerCase().includes(q)));
+    $("makers").innerHTML = list.map((m, i) => { const g = GJ[m], all = [...g.synths, ...g.drums.map((d) => d + " (drums)")];
+      return `<label class="maker"><input type="checkbox" data-m="${esc(m)}"${state.makers.has(m) ? " checked" : ""}><b>${esc(m)}</b><small>${esc(all.slice(0, 8).join(", "))}${all.length > 8 ? ` and ${all.length - 8} more` : ""}</small></label>`; }).join("") || `<p class="note" style="padding:12px 14px">No maker or synth matches “${esc(q)}”.</p>`;
+    $("gcount").textContent = `${state.makers.size} picked`;
+  }
+  renderMakers();
+  $("gq").addEventListener("input", renderMakers);
+
+  document.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.dataset.d) state.defaults[t.dataset.d] = t.value;
+    else if (t.dataset.f) {
+      const changed = []; setFeature(t.dataset.f, t.checked, changed);
+      const also = changed.slice(1);
+      $("depnote").hidden = !also.length;
+      $("depnote").textContent = also.length ? `${byK[t.dataset.f].label} ${t.checked ? "needs" : "is needed by"} other features, so these changed too: ${also.join(", ")}.` : "";
+    }
+    else if (t.name === "gmode") { state.gmode = t.value; $("gpick").hidden = t.value !== "pick"; }
+    else if (t.dataset.m) { t.checked ? state.makers.add(t.dataset.m) : state.makers.delete(t.dataset.m); $("gcount").textContent = `${state.makers.size} picked`; }
+    render();
+  });
+  $("copyIni").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("ini").textContent); $("copyIni").textContent = "Copied"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($("ini")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("copyIni").textContent = "Selected: press Copy"; }
+    setTimeout(() => { $("copyIni").textContent = "Copy"; }, 1800);
+  });
+
+  function render() {
+    FEATURES.forEach((f) => { const i = $("f-" + f.key); if (i) i.checked = state.features[f.key]; });
+    const L = ["autoexec.bin            Ember16 boot", "bootmenu.conf", "apps/", "  sp16app/", "    sp16app             EMBER16", "    app.ini", "    package.ini         your choices"];
+    let mb = 9.0;
+    const makers = state.gmode === "all" ? MAKERS : state.gmode === "pick" ? MAKERS.filter((m) => state.makers.has(m)) : [];
+    if (makers.length) {
+      const n = makers.reduce((a, m) => a + GJ[m].synths.length + GJ[m].drums.length, 0);
+      L.push(`    MIDI/Guides/        ${makers.length} makers, ${n} files`);
+      makers.slice(0, 4).forEach((m) => L.push(`      ${m}/`)); if (makers.length > 4) L.push(`      …`);
+      mb += n * 0.0087;
+    }
+    if (state.features.pluginTracks || state.features.pluginFx) L.push("    Plugins/            your .clap files");
+    L.push("README.txt", "LICENSES/");
+    $("tree").textContent = L.join("\n");
+    $("size").textContent = `about ${mb.toFixed(1)} MB`;
+    const ini = ["; made by the EMBER16 package builder", "", "[defaults]   ; used only until you change it on the unit"];
+    DEFAULTS.forEach((d) => ini.push(`${d.key}=${state.defaults[d.key]}`));
+    ini.push("", "[features]   ; off = hidden, projects still play");
+    FEATURES.forEach((f) => ini.push(`${f.key}=${state.features[f.key] ? "on" : "off"}`));
+    $("ini").textContent = ini.join("\n");
+    $("how").innerHTML = ["Unzip and copy everything to the top level of a FAT32 stick.", "Switch the SP-16 on without the stick and wait for HOME.", "Plug the stick in. EMBER16 starts by itself."].map((s) => `<li>${esc(s)}</li>`).join("");
+  }
+  render();
+})();
+</script>
+</body>
+</html>
