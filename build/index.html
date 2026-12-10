@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>EMBER16 Package Builder</title>
+<title>EMBER16 Download</title>
 <meta name="description" content="Choose the EMBER16 features, starting settings and synth guides you want, and get one zip for your USB stick.">
 <meta property="og:title" content="EMBER16 Package Builder"><meta property="og:image" content="https://ember16.com/img/link-preview.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../img/mark.png">
@@ -15,6 +15,24 @@
 .head { padding-block: 40px 26px; }
 .head h1 { font-size: clamp(42px, 7vw, 76px); font-weight: 700; text-transform: uppercase; margin: 0 0 12px; }
 .head p { color: var(--muted); max-width: 62ch; margin: 0; font-size: 19px; }
+.choose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 22px; }
+.pick { cursor: pointer; display: block; }
+.pick input { position: absolute; opacity: 0; }
+.pick-b { display: grid; gap: 6px; height: 100%; padding: 20px 22px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.pick:hover .pick-b { border-color: var(--muted); }
+.pick input:checked + .pick-b { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.pick input:focus-visible + .pick-b { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pick .eyebrow { margin: 0; }
+.pick b { font: 700 32px/1.05 var(--f-display); }
+.pick-l { color: var(--muted); font-size: 16px; }
+.pick-m { font: 500 13px var(--f-mono); color: var(--muted); }
+.full-note { padding: 20px 22px; }
+.full-note b { font: 700 24px var(--f-display); }
+.full-note ul { margin: 10px 0 12px; padding-left: 1.1em; }
+.full-note li::marker { color: var(--accent); }
+#steps { display: flex; flex-direction: column; gap: 16px; }
+#steps[hidden] { display: none; }
+@media (max-width: 700px) { .choose { grid-template-columns: minmax(0, 1fr); } }
 .grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 22px; align-items: start; }
 .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .step { padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -76,19 +94,25 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
     <a class="l" href="../index.html#features">Features</a>
     <a class="l" href="../manual/index.html">Manual</a>
     <a class="l" href="../install/index.html">Install</a>
-    <a class="l cta" href="index.html" aria-current="page">Build your package</a>
+    <a class="l cta" href="index.html" aria-current="page">Download</a>
   </nav>
 </div></header>
 
 <main class="wrap">
   <div class="head">
-    <p class="eyebrow">Package builder</p>
-    <h1>Build your package</h1>
-    <p>Pick what goes on your stick. Everyone gets the same tested EMBER16; your choices go into a small settings file it reads at start. The zip is made here in your browser, and nothing you pick is sent anywhere.</p>
+    <p class="eyebrow">Download</p>
+    <h1>Get EMBER16</h1>
+    <p>Take the full package, or choose the features you want. Everyone gets the same tested EMBER16; your choices go into a small settings file it reads at start. The zip is made here in your browser, and nothing you pick is sent anywhere.</p>
+  </div>
+  <div class="choose" role="radiogroup" aria-label="Package">
+    <label class="pick"><input type="radio" name="kind" id="k-full" value="full" checked><span class="pick-b"><span class="eyebrow">Recommended</span><b>Full package</b><span class="pick-l">Every feature, the default settings and the whole synth library. One download, nothing to decide.</span><span class="pick-m" id="fullSize">about 13 MB</span></span></label>
+    <label class="pick"><input type="radio" name="kind" id="k-custom" value="custom"><span class="pick-b"><span class="eyebrow">Your way</span><b>Custom package</b><span class="pick-l">Switch features off, set the starting settings, and take only the synths you own.</span><span class="pick-m">choose below</span></span></label>
   </div>
 
   <div class="grid">
-    <div class="col">
+    <div class="col" id="custom">
+      <div class="full-note panel" id="fullNote"><b>The full package includes</b><ul><li>EMBER16 with every feature switched on</li><li>The default starting settings (theme EMBER)</li><li>The whole midi.guide synth library</li><li>Ember16 boot, the launcher</li></ul><p class="note">Want less? Choose <a href="#" id="toCustom">Custom package</a> to pick.</p></div>
+      <div id="steps" hidden>
       <section class="step panel">
         <h2><span class="n">01</span>Where it runs</h2>
         <div class="opts">
@@ -128,6 +152,7 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
         <h2><span class="n">05</span>Plug-ins</h2>
         <p class="hint">PLUGIN tracks and PLUGIN FX play CLAP plug-ins made for the SP-16. None are included: after copying the package, put the .clap files you download from their makers into <code>apps/sp16app/Plugins</code> on the stick.</p>
       </section>
+      </div>
     </div>
 
     <aside>
@@ -141,7 +166,7 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
         <button class="copy" id="copyIni" type="button">Copy</button>
       </div>
       <div class="card panel">
-        <button class="btn btn-p dl" id="dl" type="button" disabled>Download package</button>
+        <button class="btn btn-p dl" id="dl" type="button" disabled>Download full package</button>
         <p class="note">Downloads open with the release. Until then you can try your choices here and read the <a href="../manual/index.html">manual</a>.</p>
         <ol class="how" id="how"></ol>
       </div>
@@ -186,7 +211,7 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
   const nSynth = MAKERS.reduce((a, m) => a + GJ[m].synths.length, 0), nDrum = MAKERS.reduce((a, m) => a + GJ[m].drums.length, 0);
   $("g-all-s").textContent = `${nSynth} synths and ${nDrum} drum maps from ${MAKERS.length} makers, about 4 MB.`;
 
-  const state = { defaults: {}, features: {}, gmode: "all", makers: new Set() };
+  const state = { kind: "full", defaults: {}, features: {}, gmode: "all", makers: new Set() };
   DEFAULTS.forEach((d) => { state.defaults[d.key] = d.key === "theme" ? "EMBER" : d.values[0]; });
   FEATURES.forEach((f) => { state.features[f.key] = true; });
 
@@ -219,10 +244,12 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
       $("depnote").hidden = !also.length;
       $("depnote").textContent = also.length ? `${byK[t.dataset.f].label} ${t.checked ? "needs" : "is needed by"} other features, so these changed too: ${also.join(", ")}.` : "";
     }
+    else if (t.name === "kind") { state.kind = t.value; }
     else if (t.name === "gmode") { state.gmode = t.value; $("gpick").hidden = t.value !== "pick"; }
     else if (t.dataset.m) { t.checked ? state.makers.add(t.dataset.m) : state.makers.delete(t.dataset.m); $("gcount").textContent = `${state.makers.size} picked`; }
     render();
   });
+  $("toCustom").addEventListener("click", (e) => { e.preventDefault(); $("k-custom").checked = true; state.kind = "custom"; render(); $("steps").scrollIntoView({ behavior: "smooth", block: "start" }); });
   $("copyIni").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText($("ini").textContent); $("copyIni").textContent = "Copied"; }
     catch (e) { const r = document.createRange(); r.selectNodeContents($("ini")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("copyIni").textContent = "Selected: press Copy"; }
@@ -230,6 +257,14 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
   });
 
   function render() {
+    const full = state.kind === "full";
+    $("steps").hidden = full; $("fullNote").hidden = !full;
+    $("dl").textContent = full ? "Download full package" : "Download custom package";
+    if (full) {                                                  // the full package: everything on, the defaults, every guide
+      FEATURES.forEach((f) => { state.features[f.key] = true; });
+      DEFAULTS.forEach((d) => { state.defaults[d.key] = d.key === "theme" ? "EMBER" : d.values[0]; const sel = $("d-" + d.key); if (sel) sel.value = state.defaults[d.key]; });
+      state.gmode = "all"; $("g-all").checked = true; $("gpick").hidden = true; $("depnote").hidden = true;
+    }
     FEATURES.forEach((f) => { const i = $("f-" + f.key); if (i) i.checked = state.features[f.key]; });
     const L = ["autoexec.bin            Ember16 boot", "bootmenu.conf", "apps/", "  sp16app/", "    sp16app             EMBER16", "    app.ini", "    package.ini         your choices"];
     let mb = 9.0;
@@ -244,6 +279,7 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
     L.push("README.txt", "LICENSES/");
     $("tree").textContent = L.join("\n");
     $("size").textContent = `about ${mb.toFixed(1)} MB`;
+    if (full) $("fullSize").textContent = `about ${mb.toFixed(1)} MB`;
     const ini = ["; made by the EMBER16 package builder", "", "[defaults]   ; used only until you change it on the unit"];
     DEFAULTS.forEach((d) => ini.push(`${d.key}=${state.defaults[d.key]}`));
     ini.push("", "[features]   ; off = hidden, projects still play");
