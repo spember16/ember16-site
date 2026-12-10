@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EMBER16</title>
+<meta name="description" content="EMBER16: new life for your TORAIZ SP-16. An independent app with the stock look and workflow, and a lot more. Coming soon.">
+<meta property="og:title" content="EMBER16: new life for your SP-16">
+<meta property="og:description" content="An independent app for the TORAIZ SP-16. Coming soon.">
+<meta property="og:image" content="https://ember16.com/img/link-preview.png">
+<meta property="og:url" content="https://ember16.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* One screen: the start-up animation beside the message. Single dark look (the brand's charcoal + ember). */
+:root { --bg: #121316; --fg: #eeeae3; --muted: #969aa2; --line: #2c2f35; --accent: #e8622c; --on-accent: #15171b;
+  --f-display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif; --f-body: "Barlow", "Helvetica Neue", Arial, sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: radial-gradient(ellipse at 30% 40%, #2b1a11 0%, #121316 62%) fixed, #121316; color: var(--fg); font: 18px/1.55 var(--f-body); -webkit-font-smoothing: antialiased; }
+main { flex: 1; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 520px); gap: clamp(28px, 6vw, 80px); align-items: center; justify-content: center;
+  padding: max(32px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); }
+video { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 14px; border: 1px solid var(--line); background: #15171b; display: block; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.logo { width: min(320px, 80%); height: auto; display: block; margin-bottom: 26px; }
+h1 { font: 700 clamp(48px, 7vw, 80px)/0.98 var(--f-display); text-transform: uppercase; letter-spacing: .01em; margin: 0 0 18px; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+.lead { color: var(--muted); max-width: 46ch; margin: 0 0 26px; }
+.soon { display: inline-block; font: 700 22px/1 var(--f-display); letter-spacing: .3em; color: var(--accent); padding-bottom: 8px; border-bottom: 3px solid var(--accent); margin-bottom: 30px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 22px; border-radius: 10px; font: 600 17px var(--f-body); text-decoration: none; }
+.btn-p { background: var(--accent); color: var(--on-accent); }
+.btn-p:hover { filter: brightness(1.08); }
+.btn-s { border: 1px solid var(--line); color: var(--fg); }
+.btn-s:hover { border-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 18px max(16px, env(safe-area-inset-right, 0px)) max(22px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); text-align: center; }
+footer p { margin: 0 auto 4px; max-width: 80ch; }
+@media (max-width: 860px) { main { grid-template-columns: minmax(0, 520px); } .vid { order: 2; } .logo { margin-inline: 0; } }
+@media (prefers-reduced-motion: reduce) { video { display: none; } .vid::after { content: ""; display: block; aspect-ratio: 4 / 5; border-radius: 14px; background: url(media/coming-soon-poster.jpg) center / cover; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="vid"><video src="media/coming-soon.mp4" poster="media/coming-soon-poster.jpg" autoplay muted loop playsinline aria-label="The EMBER16 start-up: the pads light one by one and pad 16 catches like a coal"></video></div>
+  <div>
+    <img class="logo" src="img/logo.png" alt="EMBER16">
+    <h1>New life for your <em>SP-16</em></h1>
+    <p class="lead">EMBER16 is an independent app for the TORAIZ SP-16. The stock look and workflow you know, plus three effect slots, a SYNTH picker for your MIDI gear, longer patterns, grain and wave playback, motion recording and much more. It runs from a USB stick; nothing is flashed.</p>
+    <span class="soon">COMING SOON</span>
+    <div class="actions">
+      <a class="btn btn-p" href="manual/">Read the manual</a>
+      <a class="btn btn-s" href="manual/#whats-new">What's new vs stock</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <p>EMBER16 is not made, sold or endorsed by Pioneer DJ or AlphaTheta. TORAIZ, SP-16 and Pioneer DJ are trademarks of their owners.</p>
+</footer>
+</body>
+</html>
