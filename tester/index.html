@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EMBER16 Tester</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Tester downloads for EMBER16 (passcode needed).">
+<meta property="og:title" content="EMBER16 Tester"><meta property="og:image" content="https://ember16.com/img/link-preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../site.css">
+<style>
+/* Testers: a passcode unlocks the sealed tester zip in the browser (tester/ember16-tester.bin, AES-256-GCM). */
+.page { max-width: 640px; padding-block: 48px 40px; }
+.page h1 { font-size: clamp(40px, 7vw, 64px); font-weight: 700; text-transform: uppercase; margin: 0 0 12px; }
+.page > p.lead { color: var(--muted); font-size: 18px; margin: 0 0 28px; max-width: 56ch; }
+.unlock { padding: 22px; display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.unlock label { font: 600 14px var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.unlock input { font: 500 18px var(--f-body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+.unlock input:focus { border-color: var(--accent); outline: none; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+.row input { flex: 1 1 220px; }
+#msg { min-height: 1.4em; margin: 0; color: var(--muted); }
+#msg.bad { color: var(--warn); }
+#msg.good { color: var(--ok); }
+.small { color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a href="../" aria-label="EMBER16 home"><img class="logo" src="../img/logo.png" alt="EMBER16"></a>
+  <nav class="nav-links" aria-label="Site">
+    <a class="l" href="../#features">Features</a>
+    <a class="l" href="../manual/">Manual</a>
+    <a class="l" href="../install/">Install</a>
+    <a class="l cta" href="../build/">Download</a>
+  </nav>
+</div></header>
+
+<main class="wrap page">
+  <p class="eyebrow">Testers</p>
+  <h1>Tester build</h1>
+  <p class="lead">The current EMBER16 tester package: the app, Ember16 boot, the synth guides, the README and the manual. Enter the passcode you were given.</p>
+  <form class="unlock" id="f" autocomplete="off">
+    <label for="pc">Passcode</label>
+    <div class="row">
+      <input id="pc" type="password" required autocomplete="current-password" spellcheck="false">
+      <button class="btn btn-p" id="go" type="submit">Download</button>
+    </div>
+    <p id="msg" role="status" aria-live="polite"></p>
+  </form>
+  <p class="small">The file is unlocked here in your browser; the passcode is not sent anywhere. Unzip it, copy what is inside <code>stick/</code> to a FAT32 stick and follow README.txt. Please don't share the file or the passcode.</p>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>EMBER16 is an independent app. It is not made, sold or endorsed by Pioneer DJ or AlphaTheta. TORAIZ, SP-16 and Pioneer DJ are trademarks of their owners.</p>
+  <nav aria-label="Footer"><a href="../">Home</a><a href="../manual/">Manual</a><a href="../install/">Install</a><a href="../build/">Download</a></nav>
+</div></footer>
+<script>
+(() => {
+  const f = document.getElementById("f"), pc = document.getElementById("pc"), go = document.getElementById("go"), msg = document.getElementById("msg");
+  const say = (t, cls) => { msg.textContent = t; msg.className = cls || ""; };
+  let sealed = null;
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    go.disabled = true;
+    try {
+      if (!sealed) {
+        say("Fetching the package...");
+        const r = await fetch("ember16-tester.bin", { cache: "no-store" });
+        if (!r.ok) { say("No tester package is up right now. Check back soon.", "bad"); return; }
+        sealed = new Uint8Array(await r.arrayBuffer());
+      }
+      if (new TextDecoder().decode(sealed.subarray(0, 5)) !== "E16T1") { say("This package file is damaged. Tell us, please.", "bad"); return; }
+      say("Unlocking...");
+      const salt = sealed.subarray(5, 21), iv = sealed.subarray(21, 33), body = sealed.subarray(33);
+      const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pc.value), "PBKDF2", false, ["deriveKey"]);
+      const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      let zip;
+      try { zip = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, body); }
+      catch { say("That passcode didn't work. Check it and try again.", "bad"); return; }
+      const url = URL.createObjectURL(new Blob([zip], { type: "application/zip" }));
+      const a = document.createElement("a");
+      a.href = url; a.download = "EMBER16-tester.zip"; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      say("Unlocked. Your download has started (EMBER16-tester.zip).", "good");
+    } catch (err) {
+      say("Something went wrong (" + (err && err.message ? err.message : err) + "). Try another browser.", "bad");
+    } finally { go.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>
