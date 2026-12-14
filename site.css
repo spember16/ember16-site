@@ -57,3 +57,5 @@ h1, h2, h3 { font-family: var(--f-display); line-height: 1.05; text-wrap: balanc
 .tag-new { background: #1f3a29; color: var(--ok); }
 pre, code { font-family: var(--f-mono); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* release countdown: fixed-width digits so the button does not jitter */
+[data-countdown] { font-variant-numeric: tabular-nums; }

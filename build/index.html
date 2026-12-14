@@ -166,8 +166,8 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
         <button class="copy" id="copyIni" type="button">Copy</button>
       </div>
       <div class="card panel">
-        <button class="btn btn-p dl" id="dl" type="button" disabled>Download full package</button>
-        <p class="note">Downloads open with the release. Until then you can try your choices here and read the <a href="../manual/">manual</a>.</p>
+        <button class="btn btn-p dl" id="dl" type="button" disabled><span data-countdown data-pre="Opens in" data-after="Download full package">Download full package</span></button>
+        <p class="note">Downloads open Wednesday 16 December, 6:00 AM CST. Until then you can try your choices here and read the <a href="../manual/">manual</a>.</p>
         <ol class="how" id="how"></ol>
       </div>
     </aside>
@@ -179,6 +179,7 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
   <nav aria-label="Footer"><a href="../">Home</a><a href="../manual/">Manual</a><a href="../install/">Install</a></nav>
 </div></footer>
 
+<script src="../countdown.js" defer></script>
 <script>
 (async () => {
   const $ = (id) => document.getElementById(id);
@@ -259,7 +260,8 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
   function render() {
     const full = state.kind === "full";
     $("steps").hidden = full; $("fullNote").hidden = !full;
-    $("dl").textContent = full ? "Download full package" : "Download custom package";
+    { const sp = $("dl").querySelector("[data-countdown]"), label = full ? "Download full package" : "Download custom package";   // the countdown's end label
+      sp.dataset.after = label; if (Date.now() >= Date.UTC(2026, 11, 16, 12, 0, 0)) sp.textContent = label; }
     if (full) {                                                  // the full package: everything on, the defaults, every guide
       FEATURES.forEach((f) => { state.features[f.key] = true; });
       DEFAULTS.forEach((d) => { state.defaults[d.key] = d.key === "theme" ? "EMBER" : d.values[0]; const sel = $("d-" + d.key); if (sel) sel.value = state.defaults[d.key]; });
