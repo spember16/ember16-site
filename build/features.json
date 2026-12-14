@@ -18,7 +18,8 @@
     { "key": "motionMixer",   "label": "Motion on the MIXER",         "required": false, "needs": ["motion"] },
     { "key": "follow",        "label": "Follow actions",              "required": false, "needs": [] },
     { "key": "pluginTracks",  "label": "PLUGIN tracks",               "required": false, "needs": [] },
-    { "key": "pluginFx",      "label": "PLUGIN FX",                   "required": false, "needs": [] }
+    { "key": "pluginFx",      "label": "PLUGIN FX",                   "required": false, "needs": [] },
+    { "key": "modMatrix",     "label": "XY pad + MOD matrix",         "required": false, "needs": [] }
   ],
   "defaults": [
     { "key": "syncSource",          "values": ["INTERNAL", "PRO DJ LINK", "DIN MIDI", "USB MIDI", "ABLETON LINK"] },
