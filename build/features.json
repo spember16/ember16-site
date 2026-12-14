@@ -23,7 +23,8 @@
     { "key": "euclid",        "label": "EUCLID / RHYTHM + GENERATE",  "required": false, "needs": [] },
     { "key": "lengthPop",     "label": "PATTERN LENGTH pop-up",       "required": false, "needs": [] },
     { "key": "emberline",     "label": "EMBERLINE network audio",     "required": false, "needs": [] },
-    { "key": "djKeyFollow",   "label": "Key from PRO DJ LINK",        "required": false, "needs": ["masterKey"] }
+    { "key": "djKeyFollow",   "label": "Key from PRO DJ LINK",        "required": false, "needs": ["masterKey"] },
+    { "key": "chords",        "label": "CHORDS library + MIDI import", "required": false, "needs": [] }
   ],
   "defaults": [
     { "key": "syncSource",          "values": ["INTERNAL", "PRO DJ LINK", "DIN MIDI", "USB MIDI", "ABLETON LINK"] },
