@@ -63,3 +63,6 @@ pre, code { font-family: var(--f-mono); }
 /* third-party credits in the footer */
 .foot .credit { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
 .foot .credit a { color: var(--muted); }
+
+/* five nav links: Features is dropped on phones so the nav fits (it is on the home page itself) */
+@media (max-width: 560px) { .nav-links a.l[href$="#features"] { display: none; } /* one link fewer on phones */ }

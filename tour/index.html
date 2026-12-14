@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EMBER16 Tour</title>
+<meta name="description" content="A first walk through EMBER16 on the TORAIZ SP-16, from the first spark to sending your tracks out: ten short chapters with steps to try on the unit.">
+<meta property="og:title" content="EMBER16 Tour"><meta property="og:image" content="https://ember16.com/img/link-preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../site.css">
+<style>
+/* The tour: five heat stages (ash to glow) of two chapters each. Each chapter: where it lives on the screen, one
+   picture from the unit, the steps with the SP-16's own keys, what is good to know, and the way on. */
+:root { --h1: #6f625a; --h2: #9a5a37; --h3: #c8582a; --h4: #e8622c; --h5: #ffb070; }
+.tour { padding-block: 34px 10px; }
+.tour-head { max-width: 760px; }
+.tour-head h1 { font-size: clamp(46px, 8vw, 84px); line-height: .92; font-weight: 700; text-transform: uppercase; margin: 0 0 16px; }
+.tour-head p { color: var(--muted); font-size: 19px; margin: 0 0 22px; max-width: 58ch; }
+
+/* the heat line: five stages, the one in view lit; sticky under the site nav */
+.heat { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 61px); z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); margin: 0 0 8px; }
+.heat ol { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 10px 0 12px; }
+.heat a { display: grid; gap: 7px; text-decoration: none; color: var(--muted); font: 600 13px/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase; }
+.heat a::before { content: ""; height: 5px; border-radius: 3px; background: var(--stage, var(--line)); opacity: .35; transition: opacity .3s; }
+.heat a[aria-current="true"] { color: var(--fg); }
+.heat a[aria-current="true"]::before { opacity: 1; box-shadow: 0 0 12px var(--stage); }
+.heat li:nth-child(1) a { --stage: var(--h1); } .heat li:nth-child(2) a { --stage: var(--h2); } .heat li:nth-child(3) a { --stage: var(--h3); }
+.heat li:nth-child(4) a { --stage: var(--h4); } .heat li:nth-child(5) a { --stage: var(--h5); }
+
+/* a stage: its name big, one line on what it is */
+.stage { padding-top: 54px; scroll-margin-top: 120px; }
+.stage-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: end; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 8px; }
+.stage-head .k { font: 700 clamp(40px, 6vw, 64px)/.9 var(--f-display); text-transform: uppercase; color: var(--stage); }
+.stage-head p { color: var(--muted); margin: 0 0 6px; font-size: 17px; }
+
+/* a chapter: text left, the unit's screen right (stacked on phones) */
+.ch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 34px; padding: 34px 0; border-bottom: 1px dashed var(--line); scroll-margin-top: 120px; }
+.ch:last-child { border-bottom: 0; }
+.ch .no { font: 500 14px var(--f-mono); color: var(--stage); letter-spacing: .1em; }
+.ch h2 { font-size: clamp(30px, 4vw, 40px); line-height: 1; font-weight: 700; margin: 6px 0 10px; text-wrap: balance; }
+.ch .why { color: var(--fg); font-size: 18px; margin: 0 0 16px; max-width: 52ch; }
+.where { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 18px; padding: 8px 12px; background: #0b0c0e; border: 1px solid var(--line); border-radius: 8px; font: 500 13px var(--f-mono); color: #b9bec5; width: fit-content; max-width: 100%; }
+.where span + span::before { content: "›"; color: #5a6973; margin-right: 6px; }
+.ch h3 { font: 600 13px var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+.ch ol.do { margin: 0; padding-left: 22px; display: grid; gap: 7px; }
+.ch ol.do li::marker { color: var(--stage); font-weight: 600; }
+.ch ul.know { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--muted); }
+kbd { display: inline-block; font: 600 12px/1 var(--f-body); letter-spacing: .04em; color: #e9edf0; background: linear-gradient(#2a2d33, #1c1e22); border: 1px solid #3b4046; border-bottom-width: 2px; border-radius: 5px; padding: 3px 6px; white-space: nowrap; }
+.shot { margin: 0; }
+.shot img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 0 0 4px #0b0c0e, 0 18px 40px -20px var(--stage); }
+.shot figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.next { display: inline-flex; gap: 8px; align-items: center; margin-top: 20px; font: 600 15px var(--f-body); text-decoration: none; color: var(--stage); }
+.next:hover { text-decoration: underline; }
+.stage[data-s="1"] { --stage: var(--h1); } .stage[data-s="2"] { --stage: var(--h2); } .stage[data-s="3"] { --stage: var(--h3); }
+.stage[data-s="4"] { --stage: var(--h4); } .stage[data-s="5"] { --stage: var(--h5); }
+.end { padding: 56px 0 30px; max-width: 760px; }
+.end h2 { font-size: 40px; font-weight: 700; margin: 0 0 10px; }
+.end p { color: var(--muted); font-size: 18px; margin: 0 0 18px; }
+@media (max-width: 860px) {
+  .ch { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .heat a { font-size: 11px; letter-spacing: .04em; }
+}
+@media (max-width: 560px) {
+  .heat { position: static; }
+  code { word-break: break-word; }
+}
+@media (prefers-reduced-motion: reduce) { .heat a::before { transition: none; } }
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a href="../" aria-label="EMBER16 home"><img class="logo" src="../img/logo.png" alt="EMBER16"></a>
+  <nav class="nav-links" aria-label="Site">
+    <a class="l" href="../#features">Features</a>
+    <a class="l" href="./" aria-current="page">Tour</a>
+    <a class="l" href="../manual/">Manual</a>
+    <a class="l" href="../install/">Install</a>
+    <a class="l cta" href="../build/">Download</a>
+  </nav>
+</div></header>
+
+<main class="wrap tour">
+  <div class="tour-head">
+    <p class="eyebrow">The tour</p>
+    <h1>From spark to glow</h1>
+    <p>Ten short chapters, each one a thing to try on the unit. Start at the spark and work your way up: by the end your SP-16 is shaping sounds, writing its own rhythms and sending every track to your computer. The <a href="../manual/">manual</a> has every setting when you want the detail.</p>
+  </div>
+
+  <nav class="heat" aria-label="Tour stages"><ol>
+    <li><a href="#spark">Spark</a></li>
+    <li><a href="#kindle">Kindle</a></li>
+    <li><a href="#catch">Catch</a></li>
+    <li><a href="#blaze">Blaze</a></li>
+    <li><a href="#glow">Glow</a></li>
+  </ol></nav>
+
+  <!-- SPARK -->
+  <section class="stage" id="spark" data-s="1">
+    <div class="stage-head"><span class="k">Spark</span><p>Get EMBER16 running and make it feel like yours.</p></div>
+
+    <article class="ch" id="ch-01">
+      <div>
+        <span class="no">01</span>
+        <h2>Light it up</h2>
+        <p class="why">EMBER16 runs from a USB stick. Nothing is flashed, and pulling the stick brings the stock software straight back.</p>
+        <div class="where"><span>USB stick</span><span>top level</span></div>
+        <h3>Do this</h3>
+        <ol class="do">
+          <li>Copy what is inside the package's <code>stick</code> folder to the top level of a FAT32 stick. If the stick already has a <code>PIONEER DJ SAMPLER</code> folder, copy only the <code>MIDI</code> folder into it rather than replacing the whole folder.</li>
+          <li>Switch the SP-16 on without the stick and wait for HOME.</li>
+          <li>Plug the stick in. The Ember16 screen lights the pads and your last project opens.</li>
+          <li>To go back to stock, hold <kbd>SHIFT</kbd> + <kbd>BACK</kbd> for two seconds, or just pull the stick.</li>
+        </ol>
+        <h3>Good to know</h3>
+        <ul class="know">
+          <li>Your projects and samples stay where they are; projects you save still open on the stock software.</li>
+          <li>Hold <kbd>MODE</kbd> while you plug the stick in for the launcher menu.</li>
+        </ul>
+        <a class="next" href="#ch-02">Next: Make it yours →</a>
+      </div>
+      <figure class="shot"><img src="img/spark-splash.png" alt="The Ember16 start-up screen on the SP-16" loading="lazy" width="800" height="480"><figcaption>The start-up screen while your project loads.</figcaption></figure>
+    </article>
+
+    <article class="ch" id="ch-02">
+      <div>
+        <span class="no">02</span>
+        <h2>Make it yours</h2>
+        <p class="why">Four screen themes, a CPU meter in the header, and a package with only the features you want.</p>
+        <div class="where"><span>HOME</span><span>UTILITY</span><span>DISPLAY</span></div>
+        <h3>Do this</h3>
+        <ol class="do">
+          <li>Tap the gear on HOME for UTILITY, and scroll to DISPLAY.</li>
+          <li>Set THEME to STOCK, EMBER, NIGHT or CONTRAST. NIGHT also dims the pads and buttons for dark rooms.</li>
+          <li>Leave CPU METER on to see the audio load in the header while you build.</li>
+        </ol>
+        <h3>Good to know</h3>
+        <ul class="know">
+          <li>Track colours never change with the theme.</li>
+          <li>On the <a href="../build/">download page</a> you can switch features off and pick only the synth guides you own. Switched-off features hide, and projects that use them still play.</li>
+        </ul>
+        <a class="next" href="#ch-03">Next: Shape a sound →</a>
+      </div>
+      <figure class="shot"><img src="img/spark-utility.png" alt="UTILITY on the SP-16" loading="lazy" width="800" height="480"><figcaption>UTILITY: themes, the CPU meter and the rest of the set-up.</figcaption></figure>
+    </article>
+  </section>
+
+  <!-- KINDLE -->
+  <section class="stage" id="kindle" data-s="2">
+    <div class="stage-head"><span class="k">Kindle</span><p>Turn one sample into something of your own.</p></div>
+
+    <article class="ch" id="ch-03">
+      <div>
+        <span class="no">03</span>
+        <h2>Shape a sound</h2>
+        <p class="why">GRAIN plays a sample as a cloud of tiny pieces: pads, textures, stretched hits. WAVE scans through it like a wavetable.</p>
+        <div class="where"><span>HOME</span><span>knob 4 TIME STRETCH</span></div>
+        <h3>Do this</h3>
+        <ol class="do">
+          <li>On HOME, select a track with a long sample and turn knob 4 (TIME STRETCH) to <strong>GRAIN</strong>.</li>
+          <li>Open PLAYBACK and hold <kbd>SHIFT</kbd>: knobs 1 to 6 now set the grains.</li>
+          <li>Play a pad and slowly turn SIZE and DENSITY while it rings.</li>
+        </ol>
+        <h3>Good to know</h3>
+        <ul class="know">
+          <li>The LFO, the envelope and aftertouch can all move the grain knobs.</li>
+          <li>The tile on HOME shows GRN so you can spot grain tracks at a glance.</li>
+        </ul>
+        <a class="next" href="#ch-04">Next: The effect chain →</a>
+      </div>
+      <figure class="shot"><img src="img/kindle-grain.png" alt="PLAYBACK with SHIFT held: the grain knobs" loading="lazy" width="800" height="480"><figcaption>PLAYBACK with SHIFT held: the grain settings.</figcaption></figure>
+    </article>
+
+    <article class="ch" id="ch-04">
+      <div>
+        <span class="no">04</span>
+        <h2>The effect chain</h2>
+        <p class="why">Three effects per track, one after another, with our own effects next to stock's. The tiles move with the effect while you play.</p>
+        <div class="where"><span>HOME</span><span>TRACK MENU</span><span>FX1</span></div>
+        <h3>Do this</h3>
+        <ol class="do">
+          <li>Open a sample track's TRACK MENU and tap the <strong>FX1</strong> tile, then tap it again for its page.</li>
+          <li>Tap <strong>SELECT FX</strong>. Page 1 has the stock effects, page 2 ours: TAPE ECHO, REVERB, RING MOD and more.</li>
+          <li>Pick one and play: the tile's icon moves with the effect (the tape reels turn, the echoes fade).</li>
+        </ol>
+        <h3>Good to know</h3>
+        <ul class="know">
+          <li>The order matters: FX1 feeds FX2, which feeds FX3. Distortion before reverb sounds nothing like reverb before distortion.</li>
+          <li>FX1 and FX2 settings can be locked per step.</li>
+        </ul>
+        <a class="next" href="#ch-05">Next: Patterns that breathe →</a>
+      </div>
+      <figure class="shot"><img src="img/kindle-fxtiles.png" alt="TRACK MENU with the FX1, FX2 and FX3 tiles" loading="lazy" width="800" height="480"><figcaption>The TRACK MENU: TAPE ECHO in FX1, its reels turning.</figcaption></figure>
+    </article>
+  </section>
+
+  <!-- CATCH -->
+  <section class="stage" id="catch" data-s="3">
+    <div class="stage-head"><span class="k">Catch</span><p>Rhythm that takes on a life of its own.</p></div>
+
+    <article class="ch" id="ch-05">
+      <div>
+        <span class="no">05</span>
+        <h2>Patterns that breathe</h2>
+        <p class="why">Patterns can run past four bars, and setting the length is one tap.</p>
+        <div class="where"><span>HOME</span><span>BAR:BEAT:STEP</span></div>
+        <h3>Do this</h3>
+        <ol class="do">
+          <li>Tap the BAR:BEAT:STEP readout in the header.</li>
+          <li>Tap a bar box: 12 means twelve bars.</li>
+          <li>Need an odd length? Knob 2 (LAST BAR) shortens the last bar step by step.</li>
+        </ol>
+        <h3>Good to know</h3>
+        <ul class="know">
+          <li><kbd>SHIFT</kbd> + <kbd>PATTERN</kbd> still works, and in LENGTH mode <kbd>SHIFT</kbd> + a step key sets that many whole bars.</li>
+          <li>Making a pattern longer only fills bars that are empty.</li>
+        </ul>
+        <a class="next" href="#ch-06">Next: Rhythms that drift →</a>
+      </div>
+      <figure class="shot"><img src="img/catch-length.png" alt="The PATTERN LENGTH pop-up" loading="lazy" width="800" height="480"><figcaption>PATTERN LENGTH: tap a box for that many bars.</figcaption></figure>
+    </article>
+
+    <article class="ch" id="ch-06">
+      <div>
+        <span class="no">06</span>
+        <h2>Rhythms that drift</h2>
+        <p class="why">Let a track write its own beat: a number of hits spread evenly, or a named groove. Give two tracks different lengths and they drift against each other.</p>
+        <div class="where"><span>TRACK MENU</span><span>SEQUENCE</span><span>GENERATE</span></div>
+        <h3>Do this</h3>
+        <ol class="do">
+          <li>Open a track's SEQUENCE full page (tap SEQUENCE in the TRACK MENU twice).</li>
+          <li>Tap <strong>MODE</strong> and choose <strong>EUCLID</strong>, then tap the step area for GENERATE.</li>
+          <li>Knob 1 HITS, knob 2 STEPS. Try 5 hits in 8 on one track and 3 in 7 on another, and listen to them drift.</li>
+          <li>Want a classic? Choose <strong>RHYTHM</strong> for clave, bossa, tresillo and more.</li>
+        </ol>
+        <h3>Good to know</h3>
+        <ul class="know">
+          <li>Every ring turns with its own cycle; a hit glows as it passes 12 o'clock.</li>
+          <li>The result is ordinary steps, so the project plays the same on stock.</li>
+        </ul>
+        <a class="next" href="#ch-07">Next: One pad for everything →</a>
+      </div>
+      <figure class="shot"><img src="img/catch-generate.png" alt="GENERATE: one ring per generated track" loading="lazy" width="800" height="480"><figcaption>GENERATE: one ring per track, each on its own cycle.</figcaption></figure>
+    </article>
+  </section>
+
+  <!-- BLAZE -->
+  <section class="stage" id="blaze" data-s="4">
+    <div class="stage-head"><span class="k">Blaze</span><p>Play it live, with your hands on everything.</p></div>
+
+    <article class="ch" id="ch-07">
+      <div>
+        <span class="no">07</span>
+        <h2>One pad for everything</h2>
+        <p class="why">One XY pad for the whole unit. Every sample track has a MOD table that can listen to it, so one drag moves filters, pitch and effects on many tracks at once.</p>
+        <div class="where"><span>HOME</span><span>XY</span></div>
+        <h3>Do this</h3>
+        <ol class="do">
+          <li>On a track's TRACK MENU, tap <strong>MOD</strong> (under LFO), then tap it again for the table.</li>
+          <li>Add a row: SOURCE <strong>X</strong>, DESTINATION a filter cutoff. Tap <strong>SEARCH</strong> and type "cut" to find it fast.</li>
+          <li>Tap the <strong>XY</strong> icon in the header and drag the dot while a pattern plays.</li>
+          <li>Liked it? <strong>COPY</strong> the table and <strong>PASTE</strong> it onto another track.</li>
+        </ol>
+        <h3>Good to know</h3>
+        <ul class="know">
+          <li>Let go and the pad glides back to the centre (RELEASE), or set HOLD to leave it where it is.</li>
+          <li>The LFO, the envelope, velocity, aftertouch and a random value per note can drive rows too.</li>
+        </ul>
+        <a class="next" href="#ch-08">Next: Hands on the mix →</a>
+      </div>
+      <figure class="shot"><img src="img/blaze-xy.png" alt="The XY page" loading="lazy" width="800" height="480"><figcaption>XY: the pad on the left, the tracks listening to it on the right.</figcaption></figure>
+    </article>
+
+    <article class="ch" id="ch-08">
+      <div>
+        <span class="no">08</span>
+        <h2>Hands on the mix</h2>
+        <p class="why">Record your knob moves into the pattern, and keep every track in one key.</p>
+        <div class="where"><span>HOME</span><span>REC</span><span>PLAY</span></div>
+        <h3>Do this</h3>
+        <ol class="do">
+          <li>Press <kbd>REC</kbd> and <kbd>PLAY</kbd>, then turn VOLUME, PAN or an FX knob. A red dot shows it is recording.</li>
+          <li>Press <kbd>REC</kbd> again. The move plays back with the pattern from now on.</li>
+          <li>Tap the BPM box, then <strong>KEY</strong>, and turn the big knob to set the project's key. SCALE tracks follow it.</li>
+        </ol>
+        <h3>Good to know</h3>
+        <ul class="know">
+          <li>Touch strip moves and incoming MIDI CCs record too.</li>
+          <li>Push the big knob on KEY to flip between major and its relative minor.</li>
+        </ul>
+        <a class="next" href="#ch-09">Next: Into your computer →</a>
+      </div>
+      <figure class="shot"><img src="img/blaze-motion.png" alt="Recording a knob move" loading="lazy" width="800" height="480"><figcaption>MOTION RECORD: the red dot while a knob move records.</figcaption></figure>
+    </article>
+  </section>
+
+  <!-- GLOW -->
+  <section class="stage" id="glow" data-s="5">
+    <div class="stage-head"><span class="k">Glow</span><p>Take it beyond the box.</p></div>
+
+    <article class="ch" id="ch-09">
+      <div>
+        <span class="no">09</span>
+        <h2>Into your computer</h2>
+        <p class="why">EMBERLINE sends every track to your computer down one network cable, each on its own channel in your DAW. No audio interface needed.</p>
+        <div class="where"><span>HOME</span><span>UTILITY</span><span>NETWORK AUDIO</span></div>
+        <h3>Do this</h3>
+        <ol class="do">
+          <li>Connect the SP-16's LINK port and your computer to the same network with cables.</li>
+          <li>Start <a href="https://github.com/spember16/ember16-bridge/releases/latest">EMBERLINE Bridge</a> on the computer (free, Mac and Windows).</li>
+          <li>On the SP-16: UTILITY › NETWORK AUDIO › SEND = TRACKS 16X2, and SEND TO = your computer.</li>
+          <li>In the Bridge, route each track to your interface or your DAW, or record them all to WAV.</li>
+        </ol>
+        <h3>Good to know</h3>
+        <ul class="know">
+          <li>After 20 minutes of silence EMBERLINE goes quiet by itself; the first sound brings it back.</li>
+          <li>OUTPUTS 8CH sends what the rear jacks carry instead.</li>
+        </ul>
+        <a class="next" href="#ch-10">Next: Play with others →</a>
+      </div>
+      <figure class="shot"><img src="img/glow-bridge.png" alt="EMBERLINE Bridge receiving all 16 tracks" loading="lazy" width="980" height="700"><figcaption>EMBERLINE Bridge on the computer: 16 tracks and the master.</figcaption></figure>
+    </article>
+
+    <article class="ch" id="ch-10">
+      <div>
+        <span class="no">10</span>
+        <h2>Play with others</h2>
+        <p class="why">Follow a DJ's decks or your laptop's tempo, and, new and still experimental, the key of the track that is playing.</p>
+        <div class="where"><span>HOME</span><span>UTILITY</span><span>SYNC SOURCE</span></div>
+        <h3>Do this</h3>
+        <ol class="do">
+          <li>UTILITY › SYNC SOURCE: PRO DJ LINK for Pioneer players, ABLETON LINK for apps on the same network, or DIN / USB MIDI.</li>
+          <li>With PRO DJ LINK, tap the BPM box: pick the master player, or leave it on AUTO.</li>
+          <li>Tap <strong>LINK</strong> under KEY to follow the master player's key at every new track. (LINK only shows while SYNC SOURCE is PRO DJ LINK.)</li>
+        </ol>
+        <h3>Good to know</h3>
+        <ul class="know">
+          <li>The key follow is new: it reads CDJ-3000s directly and asks older players for the rekordbox key. Tell us how it goes on your decks.</li>
+          <li>Turn the key by hand at any time; that switches LINK off.</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="img/glow-pdjl.png" alt="BPM / QUANTIZE with PRO DJ LINK: master player, KEY and LINK" loading="lazy" width="800" height="480"><figcaption>BPM / QUANTIZE with PRO DJ LINK: the players, KEY and LINK.</figcaption></figure>
+    </article>
+  </section>
+
+  <section class="end">
+    <h2>That's the fire lit</h2>
+    <p>There is much more in EMBER16: CHOP for slicing recordings, FILES, MIDI tracks with synth guides, follow actions, the ARRANGER and more. The manual covers every page.</p>
+    <a class="btn btn-p" href="../manual/">Read the manual</a>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>EMBER16 is an independent app. It is not made, sold or endorsed by Pioneer DJ or AlphaTheta. TORAIZ, SP-16 and Pioneer DJ are trademarks of their owners.</p>
+  <p class="credit">Synth data: <a href="https://midi.guide" rel="noopener">midi.guide</a> by <a href="https://github.com/pencilresearch/midi" rel="noopener">Pencil Research</a> and contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>.</p>
+  <p class="credit">With contributions from <a href="https://github.com/hdslave" rel="noopener">hdslave</a> and <a href="https://github.com/labestiaroot" rel="noopener">labestiaroot</a>. Thank you!</p>
+  <nav aria-label="Footer"><a href="../">Home</a><a href="../manual/">Manual</a><a href="../install/">Install</a><a href="../build/">Download</a><a href="../tester/">Testers</a></nav>
+</div></footer>
+<script>
+// the heat line follows the stage in view
+(() => {
+  const links = [...document.querySelectorAll(".heat a")];
+  const byId = Object.fromEntries(links.map((a) => [a.hash.slice(1), a]));
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { links.forEach((a) => a.removeAttribute("aria-current")); byId[e.target.id]?.setAttribute("aria-current", "true"); }
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll(".stage").forEach((s) => io.observe(s));
+})();
+</script>
+</body>
+</html>
