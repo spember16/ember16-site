@@ -59,3 +59,7 @@ pre, code { font-family: var(--f-mono); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 /* release countdown: fixed-width digits so the button does not jitter */
 [data-countdown] { font-variant-numeric: tabular-nums; }
+
+/* third-party credits in the footer */
+.foot .credit { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+.foot .credit a { color: var(--muted); }

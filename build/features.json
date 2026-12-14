@@ -19,7 +19,11 @@
     { "key": "follow",        "label": "Follow actions",              "required": false, "needs": [] },
     { "key": "pluginTracks",  "label": "PLUGIN tracks",               "required": false, "needs": [] },
     { "key": "pluginFx",      "label": "PLUGIN FX",                   "required": false, "needs": [] },
-    { "key": "modMatrix",     "label": "XY pad + MOD matrix",         "required": false, "needs": [] }
+    { "key": "modMatrix",     "label": "XY pad + MOD matrix",         "required": false, "needs": [] },
+    { "key": "euclid",        "label": "EUCLID / RHYTHM + GENERATE",  "required": false, "needs": [] },
+    { "key": "lengthPop",     "label": "PATTERN LENGTH pop-up",       "required": false, "needs": [] },
+    { "key": "emberline",     "label": "EMBERLINE network audio",     "required": false, "needs": [] },
+    { "key": "djKeyFollow",   "label": "Key from PRO DJ LINK",        "required": false, "needs": ["masterKey"] }
   ],
   "defaults": [
     { "key": "syncSource",          "values": ["INTERNAL", "PRO DJ LINK", "DIN MIDI", "USB MIDI", "ABLETON LINK"] },
