@@ -28,13 +28,13 @@
   ],
   "defaults": [
     { "key": "syncSource",          "values": ["INTERNAL", "PRO DJ LINK", "DIN MIDI", "USB MIDI", "ABLETON LINK"] },
-    { "key": "audioCores",          "values": ["1 CORE", "BACKUP", "ALL CORES"] },
+    { "key": "audioCores",          "values": ["BACKUP", "1 CORE", "ALL CORES"] },
     { "key": "waveformStyle",       "values": ["TWO TONE", "STOCK"] },
     { "key": "gpuGraphics",         "values": ["AUTO", "ON", "OFF"] },
     { "key": "muteMemory",          "values": ["PATTERN", "SCENE"] },
     { "key": "sampleLoading",       "values": ["ALL AT OPEN", "ON DEMAND"] },
     { "key": "touchButtonResponse", "values": ["ON RELEASE", "ON TOUCH"] },
-    { "key": "cpuMeter",            "values": ["ON", "OFF"] },
+    { "key": "cpuMeter",            "values": ["OFF", "ON"] },
     { "key": "animatedFxIcons",     "values": ["ON", "OFF"] },
     { "key": "midiInToMidiTracks",  "values": ["ON", "OFF"] },
     { "key": "theme",  "values": ["STOCK", "EMBER", "NIGHT", "CONTRAST"] }
