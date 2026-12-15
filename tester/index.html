@@ -21,6 +21,7 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
 </script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -94,7 +95,7 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
       if (!sealed) {
         say("Fetching the package...");
         const r = await fetch("ember16-tester.bin", { cache: "no-store" });
-        if (!r.ok) { say("No tester package is up right now. Check back soon.", "bad"); return; }
+        if (!r.ok) { (window.dataLayer = window.dataLayer || []).push({ event: "e16_tester_unlock", unlock_result: "no_package" }); say("No tester package is up right now. Check back soon.", "bad"); return; }
         sealed = new Uint8Array(await r.arrayBuffer());
       }
       if (new TextDecoder().decode(sealed.subarray(0, 5)) !== "E16T1") { say("This package file is damaged. Tell us, please.", "bad"); return; }
@@ -104,14 +105,14 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
       const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
       let zip;
       try { zip = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, body); }
-      catch { say("That passcode didn't work. Check it and try again.", "bad"); return; }
+      catch { (window.dataLayer = window.dataLayer || []).push({ event: "e16_tester_unlock", unlock_result: "wrong_passcode" }); say("That passcode didn't work. Check it and try again.", "bad"); return; }
       const url = URL.createObjectURL(new Blob([zip], { type: "application/zip" }));
       const a = document.createElement("a");
       a.href = url; a.download = "EMBER16-tester.zip"; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
-      say("Unlocked. Your download has started (EMBER16-tester.zip).", "good");
+      (window.dataLayer = window.dataLayer || []).push({ event: "e16_tester_unlock", unlock_result: "success" }); say("Unlocked. Your download has started (EMBER16-tester.zip).", "good");
     } catch (err) {
-      say("Something went wrong (" + (err && err.message ? err.message : err) + "). Try another browser.", "bad");
+      (window.dataLayer = window.dataLayer || []).push({ event: "e16_tester_unlock", unlock_result: "error" }); say("Something went wrong (" + (err && err.message ? err.message : err) + "). Try another browser.", "bad");
     } finally { go.disabled = false; }
   });
 })();

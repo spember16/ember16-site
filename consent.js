@@ -9,6 +9,7 @@
   const set = (v) => {
     try { localStorage.setItem(KEY, v); } catch (e) {}
     if (typeof window.gtag === "function") window.gtag("consent", "update", { analytics_storage: v });
+    (window.dataLayer = window.dataLayer || []).push({ event: "e16_consent", consent_choice: v });
     info.stored = v;
   };
   const css = `
@@ -36,4 +37,28 @@
   }
   document.addEventListener("click", (e) => { if (e.target.closest("[data-privacy-settings]")) { e.preventDefault(); const o = document.getElementById("e16c"); if (o) o.remove(); show(); } });
   if (!info.stored) (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", show) : show());
+})();
+
+// [gtm] site events for Google Tag Manager (dataLayer). Pages push their own (downloads, tester, manual search); these
+// two are site-wide: a click on a link to another site, and each tour chapter the first time it is on screen.
+(() => {
+  const push = (o) => (window.dataLayer = window.dataLayer || []).push(o);
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a || !/^https?:/i.test(a.href) || a.host === location.host) return;
+    push({ event: "e16_outbound", link_url: a.href.slice(0, 200), link_domain: a.hostname, link_text: (a.textContent || "").trim().slice(0, 60) });
+  });
+  const start = () => {
+    const ch = document.querySelectorAll('article[id^="ch-"]');
+    if (!/\/tour\/?$/.test(location.pathname) || !ch.length || !("IntersectionObserver" in window)) return;
+    const seen = new Set();
+    const io = new IntersectionObserver((es) => es.forEach((x) => {
+      if (!x.isIntersecting || seen.has(x.target.id)) return;
+      seen.add(x.target.id); io.unobserve(x.target);
+      const h = x.target.querySelector("h2");
+      push({ event: "e16_tour_chapter", chapter: x.target.id.slice(3), chapter_title: h ? h.textContent.trim().slice(0, 60) : "" });
+    }), { threshold: 0.4 });
+    ch.forEach((c) => io.observe(c));
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
 })();

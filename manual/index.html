@@ -21,6 +21,7 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
 </script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1059,6 +1060,8 @@ const CHAPTERS = [{"n":1,"t":"Before you start"},{"n":2,"t":"Connections and par
     as[sel].scrollIntoView({ block: "nearest" });
   }
   q.addEventListener("input", render);
+  { let st = 0, last = "";   // [gtm] a search term once typing pauses (3+ letters)
+    q.addEventListener("input", () => { clearTimeout(st); st = setTimeout(() => { const t = q.value.trim().toLowerCase(); if (t.length >= 3 && t !== last) { last = t; (window.dataLayer = window.dataLayer || []).push({ event: "e16_search", search_term: t.slice(0, 60) }); } }, 1200); }); }
   q.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
     else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }

@@ -21,6 +21,7 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
 </script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -282,8 +283,10 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
     else if (t.dataset.m) { t.checked ? state.makers.add(t.dataset.m) : state.makers.delete(t.dataset.m); $("gcount").textContent = `${state.makers.size} picked`; }
     render();
   });
-  $("toCustom").addEventListener("click", (e) => { e.preventDefault(); $("k-custom").checked = true; state.kind = "custom"; render(); $("steps").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  document.addEventListener("change", (e) => { if (e.target.name === "kind") (window.dataLayer = window.dataLayer || []).push({ event: "e16_package_type", package_type: e.target.value }); });
+  $("toCustom").addEventListener("click", (e) => { (window.dataLayer = window.dataLayer || []).push({ event: "e16_package_type", package_type: "custom" }); e.preventDefault(); $("k-custom").checked = true; state.kind = "custom"; render(); $("steps").scrollIntoView({ behavior: "smooth", block: "start" }); });
   $("copyIni").addEventListener("click", async () => {
+    (window.dataLayer = window.dataLayer || []).push({ event: "e16_ini_copy" });
     try { await navigator.clipboard.writeText($("ini").textContent); $("copyIni").textContent = "Copied"; }
     catch (e) { const r = document.createRange(); r.selectNodeContents($("ini")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("copyIni").textContent = "Selected: press Copy"; }
     setTimeout(() => { $("copyIni").textContent = "Copy"; }, 1800);
@@ -298,7 +301,8 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
   function save(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
   $("dl").addEventListener("click", async () => {
     if (!open()) return;
-    if (state.kind === "full") { const a = document.createElement("a"); a.href = ZIP; a.download = "EMBER16-1.0.0.zip"; document.body.appendChild(a); a.click(); a.remove(); return; }
+    const makers = state.gmode === "all" ? "all" : state.gmode === "pick" ? String(state.makers.size) : "none";
+    if (state.kind === "full") { (window.dataLayer = window.dataLayer || []).push({ event: "e16_download", download_type: "full", guide_makers: "all" }); const a = document.createElement("a"); a.href = ZIP; a.download = "EMBER16-1.0.0.zip"; document.body.appendChild(a); a.click(); a.remove(); return; }
     // custom: the full package with only the picked synth makers and your package.ini, made here in the browser
     const btn = $("dl"), label = btn.querySelector("[data-countdown]"), was = label.textContent;
     btn.disabled = true; label.textContent = "Making your package...";
@@ -315,7 +319,8 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
       zip.file("apps/sp16app/package.ini", $("ini").textContent + "\n");
       if (state.features.pluginTracks || state.features.pluginFx) zip.folder("apps/sp16app/Plugins");
       save(await zip.generateAsync({ type: "blob", compression: "DEFLATE" }), "EMBER16-1.0.0-custom.zip");
-    } catch (e) { alert("Could not make the package: " + e.message + ". Try the full package."); }
+      (window.dataLayer = window.dataLayer || []).push({ event: "e16_download", download_type: "custom", guide_makers: makers });
+    } catch (e) { (window.dataLayer = window.dataLayer || []).push({ event: "e16_download_error", error_message: String(e && e.message || e).slice(0, 100) }); alert("Could not make the package: " + e.message + ". Try the full package."); }
     btn.disabled = false; label.textContent = was;
   });
 
