@@ -66,3 +66,5 @@ pre, code { font-family: var(--f-mono); }
 
 /* five nav links: Features is dropped on phones so the nav fits (it is on the home page itself) */
 @media (max-width: 560px) { .nav-links a.l[href$="#features"] { display: none; } /* one link fewer on phones */ }
+@media (max-width: 430px) { .nav a.l { font-size: 14px; padding: 6px 7px; } .nav a.cta { margin-left: 2px; } }   /* Tour Manual Install EMBERLINE Download fit a small phone */
+@media (max-width: 350px) { .nav-links a.l[href$="install/"] { display: none; } /* the smallest phones: Install is linked from the download page */ }

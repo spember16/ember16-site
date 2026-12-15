@@ -41,7 +41,7 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
 .hero { position: relative; overflow: hidden; background: radial-gradient(ellipse 70% 80% at 28% 45%, #2b1a11 0%, rgba(18,19,22,0) 70%), var(--bg); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 6vw, 80px); align-items: center; padding-block: clamp(36px, 7vw, 96px) clamp(40px, 7vw, 100px); }
 .stage { position: relative; aspect-ratio: 1; width: 100%; max-width: 440px; justify-self: center; }
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage canvas { position: absolute; inset: -30%; width: 160%; height: 160%; pointer-events: none; }   /* room around the pads so pad 16's glow fades out instead of being cut square */
 .hero h1 { font-size: clamp(54px, 9vw, 112px); font-weight: 700; text-transform: uppercase; line-height: .94; margin: 0 0 22px; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero .lead { font-size: 20px; color: var(--muted); max-width: 46ch; margin: 0 0 28px; }
@@ -120,7 +120,7 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
       <img class="wm" src="img/logo.png" alt="">
       <h1>New life for your <em>SP-16</em></h1>
       <p class="lead">EMBER16 is an independent app for the TORAIZ SP-16. It keeps the look, the workflow and the projects you know, and adds the things you wished it had.</p>
-      <div class="soon"><b>OUT 16 DECEMBER</b><span>Wednesday, 6:00 AM CST</span></div>
+      <div class="soon"><b data-launched="OUT NOW">OUT 16 DECEMBER</b><span data-launched="EMBER16 1.0.0, free for every SP-16">Wednesday, 6:00 AM CST</span></div>
       <div class="actions"><a class="btn btn-p cd" href="build/"><span data-countdown data-pre="Download in" data-after="Download">Download</span></a><a class="btn btn-s" href="tour/">Take the tour</a></div>
     </div>
   </div>
@@ -256,15 +256,15 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const order = [12, 13, 14, 15, 8, 9, 10, 11, 4, 5, 6, 7, 0, 1, 2];
   const sparks = Array.from({ length: 26 }, (_, k) => ({ b: 2.9 + k * 0.37, d: Math.sin(k * 12.9) , s: 0.7 + (k * 7 % 5) / 7, l: 1.6 + (k % 4) * 0.4 }));
-  let W = 0, t0 = performance.now();
-  function size() { const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = r.width; cv.width = r.width * dpr; cv.height = r.height * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  let W = 0, O = 0, CW = 0, t0 = performance.now();   // W = the pad area (the stage), O = the margin around it on the canvas
+  function size() { const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); CW = r.width; W = CW / 1.6; O = W * 0.3; cv.width = r.width * dpr; cv.height = r.height * dpr; g.setTransform(dpr, 0, 0, dpr, O * dpr, O * dpr); }
   const ease = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
   const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
   function rr(x, y, s, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, s, s, r) : g.rect(x, y, s, s); g.fill(); }
   function frame(now) {
     const t = still ? 6 : (now - t0) / 1000;
     const m = W * 0.08, gap = W * 0.045, pad = (W - 2 * m - 3 * gap) / 4, r = pad * 0.16;
-    g.clearRect(0, 0, W, W);
+    g.clearRect(-O, -O, CW, CW);
     const heat = t < 2.7 ? 0 : ease((t - 2.7) / 0.6) * (0.84 + 0.09 * Math.sin(t * 13) + 0.05 * Math.sin(t * 29 + 1.3) + 0.03 * Math.sin(t * 5.1));
     for (let k = 0; k < 16; k++) {
       const x = m + (k % 4) * (pad + gap), y = m + Math.floor(k / 4) * (pad + gap);
@@ -274,9 +274,10 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
     }
     const cx = m + 3 * (pad + gap), cy = m;
     if (heat > 0.01) {
-      const gr = g.createRadialGradient(cx + pad / 2, cy + pad / 2, pad * 0.2, cx + pad / 2, cy + pad / 2, pad * 1.5);
-      gr.addColorStop(0, `rgba(232,98,44,${0.55 * heat})`); gr.addColorStop(1, "rgba(232,98,44,0)");
-      g.fillStyle = gr; g.fillRect(cx - pad, cy - pad, pad * 3, pad * 3);
+      const R = pad * 1.7, gx = cx + pad / 2, gy = cy + pad / 2;   // a soft round falloff, drawn as a circle (no square edge)
+      const gr = g.createRadialGradient(gx, gy, pad * 0.15, gx, gy, R);
+      [[0, 0.55], [0.25, 0.42], [0.5, 0.2], [0.75, 0.06], [1, 0]].forEach(([at, a]) => gr.addColorStop(at, `rgba(232,98,44,${a * heat})`));
+      g.fillStyle = gr; g.beginPath(); g.arc(gx, gy, R, 0, Math.PI * 2); g.fill();
     }
     g.fillStyle = heat > 0.01 ? mix([142, 47, 18], [255, 138, 69], Math.min(1, heat)) : "rgb(36,38,42)";
     rr(cx, cy, pad, r);
