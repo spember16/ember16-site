@@ -2,6 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Consent default: before Google Tag Manager (consent.js shows the banner) -->
+<script>
+window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
+(function () {
+  var s = null; try { s = localStorage.getItem("e16-consent"); } catch (e) {}
+  var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var us = /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Juneau|Sitka|Yakutat|Nome|Metlakatla|Adak|Boise|Detroit|Menominee|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+)|Pacific\/Honolulu|US\/.+)$/.test(tz);
+  var optIn = !us;   // opt-out in the US only (user 2026-12-15), opt-in everywhere else
+  var on = s ? s === "granted" : !optIn;
+  window.e16Consent = { optIn: optIn, stored: s };
+  gtag("consent", "default", { analytics_storage: on ? "granted" : "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+})();
+</script>
 <!-- Google Tag Manager -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P34CRP86"></script>
 <script>
@@ -939,6 +952,7 @@ tr.grp td { background: var(--raise); font: 600 13px var(--f-body); letter-spaci
 </main>
 <footer class="foot"><div class="foot-in">
   <p><strong>EMBER16</strong> is an independent app for the TORAIZ SP-16. It is not made, sold or endorsed by Pioneer DJ or AlphaTheta. TORAIZ, SP-16 and Pioneer DJ are trademarks of their owners.</p>
+  <p><a href="../privacy/">Privacy</a> · <a href="#" data-privacy-settings>Privacy settings</a></p>
   <p>Preview edition. Features may still change before release. MIDI instrument lists: midi.guide, CC BY-SA 4.0.</p>
 </div></footer>
 <div class="search" id="search" hidden><div class="search-box" role="dialog" aria-modal="true" aria-label="Search">
@@ -1064,5 +1078,6 @@ const CHAPTERS = [{"n":1,"t":"Before you start"},{"n":2,"t":"Connections and par
 
 </script>
 
+<script src="../consent.js" defer></script>
 </body>
 </html>
