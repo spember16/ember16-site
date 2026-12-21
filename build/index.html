@@ -192,7 +192,7 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
       <div class="card panel">
         <button class="btn btn-p dl" id="dl" type="button" disabled><span data-countdown data-pre="Opens in" data-after="Download full package">Download full package</span></button>
         <p class="note" id="dlnote">Downloads open Wednesday 16 December, 6:00 AM CST. Until then you can try your choices here and read the <a href="../manual/">manual</a>.</p>
-        <p class="note">EMBER16 1.1.1 is free software (AGPLv3). The complete source of this build: <a href="https://github.com/spember16/ember16" rel="noopener">github.com/spember16/ember16</a> (commit 5fcb188).</p>
+        <p class="note">EMBER16 1.1.2 is free software (AGPLv3). The complete source of this build: <a href="https://github.com/spember16/ember16" rel="noopener">github.com/spember16/ember16</a> (commit f7d1c5b).</p>
         <ol class="how" id="how"></ol>
       </div>
     </aside>
@@ -294,16 +294,16 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
   });
 
   // ---- the download (opens at the countdown's end, 16 Dec 2026 6:00 AM CST = 12:00 UTC)
-  const LAUNCH = Date.UTC(2026, 11, 16, 12, 0, 0), ZIP = "../download/EMBER16-1.1.1.zip";
+  const LAUNCH = Date.UTC(2026, 11, 16, 12, 0, 0), ZIP = "../download/EMBER16-1.1.2.zip";
   const open = () => Date.now() >= LAUNCH;
-  function arm() { if (open()) { $("dl").disabled = false; $("dlnote").textContent = "EMBER16 1.1.1. Unzip it and copy everything to the top level of a FAT32 stick."; } }
+  function arm() { if (open()) { $("dl").disabled = false; $("dlnote").textContent = "EMBER16 1.1.2. Unzip it and copy everything to the top level of a FAT32 stick."; } }
   document.addEventListener("ember16:launch", arm);
   arm();
   function save(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
   $("dl").addEventListener("click", async () => {
     if (!open()) return;
     const makers = state.gmode === "all" ? "all" : state.gmode === "pick" ? String(state.makers.size) : "none";
-    if (state.kind === "full") { (window.dataLayer = window.dataLayer || []).push({ event: "e16_download", download_type: "full", guide_makers: "all" }); const a = document.createElement("a"); a.href = ZIP; a.download = "EMBER16-1.1.1.zip"; document.body.appendChild(a); a.click(); a.remove(); return; }
+    if (state.kind === "full") { (window.dataLayer = window.dataLayer || []).push({ event: "e16_download", download_type: "full", guide_makers: "all" }); const a = document.createElement("a"); a.href = ZIP; a.download = "EMBER16-1.1.2.zip"; document.body.appendChild(a); a.click(); a.remove(); return; }
     // custom: the full package with only the picked synth makers and your package.ini, made here in the browser
     const btn = $("dl"), label = btn.querySelector("[data-countdown]"), was = label.textContent;
     btn.disabled = true; label.textContent = "Making your package...";
@@ -319,7 +319,7 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
       });
       zip.file("apps/sp16app/package.ini", $("ini").textContent + "\n");
       if (state.features.pluginTracks || state.features.pluginFx) zip.folder("apps/sp16app/Plugins");
-      save(await zip.generateAsync({ type: "blob", compression: "DEFLATE" }), "EMBER16-1.1.1-custom.zip");
+      save(await zip.generateAsync({ type: "blob", compression: "DEFLATE" }), "EMBER16-1.1.2-custom.zip");
       (window.dataLayer = window.dataLayer || []).push({ event: "e16_download", download_type: "custom", guide_makers: makers });
     } catch (e) { (window.dataLayer = window.dataLayer || []).push({ event: "e16_download_error", error_message: String(e && e.message || e).slice(0, 100) }); alert("Could not make the package: " + e.message + ". Try the full package."); }
     btn.disabled = false; label.textContent = was;
