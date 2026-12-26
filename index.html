@@ -26,9 +26,9 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EMBER16</title>
-<meta name="description" content="EMBER16: new life for your TORAIZ SP-16. An independent app with the stock look and workflow, plus a third effect slot, MIDI FX, a synth picker, longer patterns and much more. Runs from a USB stick.">
+<meta name="description" content="EMBER16: new life for your TORAIZ SP-16. An independent app with the stock look and workflow, plus a third effect slot, MIDI FX, longer patterns and much more. Runs from a USB stick. Version 2.0 is coming soon.">
 <meta property="og:title" content="EMBER16: new life for your SP-16">
-<meta property="og:description" content="An independent app for the TORAIZ SP-16. Runs from a USB stick. Coming soon.">
+<meta property="og:description" content="An independent app for the TORAIZ SP-16. Runs from a USB stick. 2.0 is coming soon.">
 <meta property="og:image" content="https://ember16.com/img/link-preview.png">
 <meta property="og:url" content="https://ember16.com/">
 <meta name="twitter:card" content="summary_large_image">
@@ -88,6 +88,11 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
 .ini b { color: var(--accent-ink); font-weight: 500; }
 .ini i { font-style: normal; color: var(--fg); }
 
+.film { margin: 0 0 34px; } .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; border: 1px solid var(--line); background: #000; box-shadow: 0 24px 60px rgba(0,0,0,.45); } .film figcaption { font-size: 15px; color: var(--muted); margin-top: 10px; }
+.tcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.tcard { display: block; padding: 12px 12px 18px; color: inherit; text-decoration: none; transition: border-color .15s; } .tcard:hover { border-color: var(--accent); }
+.tcard img { display: block; width: 100%; height: auto; border-radius: 7px; background: #000; } .tcard h3 { font-size: 25px; font-weight: 700; margin: 15px 6px 5px; } .tcard p { margin: 0 6px; font-size: 16.5px; line-height: 1.5; color: var(--muted); }
+@media (max-width: 900px) { .tcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 560px) { .tcards { grid-template-columns: minmax(0, 1fr); } }
 .teaser { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(24px, 5vw, 60px); align-items: center; }
 .teaser video { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 12px; border: 1px solid var(--line); background: #15171b; display: block; }
 
@@ -103,6 +108,7 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
 <header class="nav"><div class="wrap">
   <a href="./" aria-label="EMBER16 home"><img class="logo" src="img/logo.png" alt="EMBER16"></a>
   <nav class="nav-links" aria-label="Site">
+    <a class="l" href="#two">2.0</a>
     <a class="l" href="#features">Features</a>
     <a class="l" href="tour/">Tour</a>
     <a class="l" href="manual/">Manual</a>
@@ -120,16 +126,36 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
       <img class="wm" src="img/logo.png" alt="">
       <h1>New life for your <em>SP-16</em></h1>
       <p class="lead">EMBER16 is an independent app for the TORAIZ SP-16. It keeps the look, the workflow and the projects you know, and adds the things you wished it had.</p>
-      <div class="soon"><b data-launched="OUT NOW">OUT 16 DECEMBER</b><span data-launched="EMBER16 1.1.3, free for every SP-16">Wednesday, 6:00 AM CST</span></div>
-      <div class="actions"><a class="btn btn-p cd" href="build/"><span data-countdown data-pre="Download in" data-after="Download">Download</span></a><a class="btn btn-s" href="tour/">Take the tour</a></div>
+      <div class="soon"><b>2.0 COMING SOON</b><span>1.1.3 is out now, free for every SP-16</span></div>
+      <div class="actions"><a class="btn btn-p" href="#two">See what's new in 2.0</a><a class="btn btn-s" href="build/">Download 1.1.3</a></div>
     </div>
   </div>
 </section>
 
+<section class="band" id="two"><div class="wrap">
+  <p class="eyebrow">Coming soon</p>
+  <h2>EMBER16 2.0</h2>
+  <p class="intro">Pioneer DJ did a great job with the SP-16. EMBER16 builds on top of it, and 2.0 is the biggest step so far: a library that finds your sounds, three instruments, effects you can touch, and one key for the whole song. Everything you know stays where it is.</p>
+  <figure class="film"><video src="media/whats-new-2.0.mp4" poster="media/whats-new-2.0.jpg" controls playsinline preload="none" width="1280" height="720" aria-label="What is new in EMBER16 2.0, 50 seconds, with sound"></video><figcaption>What's new in 2.0, in 50 seconds. EMBER16 plays every instrument in it.</figcaption></figure>
+  <div class="tcards">
+    <a class="tcard panel" href="manual/2.0/#s-12-4"><img src="img/two/library.png" alt="The LIBRARY" loading="lazy" width="800" height="480"><h3>The LIBRARY</h3><p>Every sound on the SP-16 and the stick in one list, sorted for you. Star your favorites, search while you type.</p></a>
+    <a class="tcard panel" href="manual/2.0/#s-13-5"><img src="img/two/plaits.png" alt="PLAITS" loading="lazy" width="800" height="480"><h3>PLAITS</h3><p>A synth inside your SP-16. 25 models, no samples needed, each with its own little pixel world.</p></a>
+    <a class="tcard panel" href="manual/2.0/#s-13-12"><img src="img/two/elements.png" alt="ELEMENTS" loading="lazy" width="800" height="480"><h3>ELEMENTS</h3><p>Harps, bells, marimba, bowed glass. It sounds like real things being plucked and struck.</p></a>
+    <a class="tcard panel" href="manual/2.0/#s-14-8-1"><img src="img/two/rings.png" alt="RINGS" loading="lazy" width="800" height="480"><h3>RINGS</h3><p>Put it on a clap, and the clap plays a chord.</p></a>
+    <a class="tcard panel" href="manual/2.0/#s-14-3"><img src="img/two/touch.png" alt="Effects you can touch" loading="lazy" width="800" height="480"><h3>Effects you can touch</h3><p>All 24 track effects have a big picture. Drag it with a finger and hear it move.</p></a>
+    <a class="tcard panel" href="manual/2.0/#s-13-11"><img src="img/two/dreams.png" alt="DREAMS" loading="lazy" width="800" height="480"><h3>DREAMS</h3><p>It plays by itself. You steer.</p></a>
+    <a class="tcard panel" href="manual/2.0/#s-6-4"><img src="img/two/key.png" alt="GLOBAL KEY" loading="lazy" width="800" height="480"><h3>GLOBAL KEY</h3><p>One key for the whole song. Synths, plug-ins and instruments follow.</p></a>
+    <a class="tcard panel" href="manual/2.0/#s-15-2"><img src="img/two/long.png" alt="Long notes" loading="lazy" width="800" height="480"><h3>Long notes</h3><p>Hold a step, tap where it ends. That is all.</p></a>
+    <a class="tcard panel" href="manual/2.0/#s-20-3"><img src="img/two/themes.png" alt="Five themes" loading="lazy" width="800" height="480"><h3>Five themes</h3><p>DARK, DAY, EMBER, NIGHT and CONTRAST.</p></a>
+  </div>
+  <div class="actions" style="margin-top:30px"><a class="btn btn-p" href="manual/2.0/">Read the 2.0 manual</a><a class="btn btn-s" href="manual/2.0/EMBER16-2.0-manual.pdf">PDF, 344 pages</a></div>
+  <p class="muted" style="margin:18px 0 0;font-size:15px;max-width:70ch">PLAITS, ELEMENTS and RINGS are built on the open source code of Emilie Gillet (Mutable Instruments). DREAMS is built on <a href="https://kidbee85-beep.github.io/mutable-dreams/" rel="noopener">Mutable Dreams by Kid Bunka</a>. Thank you!</p>
+</div></section>
+
 <section class="band"><div class="wrap">
   <p class="eyebrow">The SP-16 you know</p>
   <h2>Nothing to unlearn</h2>
-  <p class="intro">Every page is drawn from your unit's own graphics and works the way the stock 1.60 software does. What is new is marked NEW in the manual, so you always know where you are.</p>
+  <p class="intro">Pioneer DJ made the SP-16 fast and clear, and EMBER16 keeps it that way. Every page follows the stock layout. What is new is marked NEW in the manual, so you always know where you are.</p>
   <div class="pillars">
     <div class="pillar panel"><span class="k">STOCK LOOK</span><h3>Same screens, same feel</h3><p>HOME, TRACK MENU, the pads, the step keys and the touch strip work as on stock. New pages follow the same style.</p></div>
     <div class="pillar panel"><span class="k">STOCK PROJECTS</span><h3>Your projects open here</h3><p>Projects made on the stock software open in EMBER16, and projects saved here open on stock. Our extras are kept in a separate file next to the project.</p></div>
@@ -139,8 +165,8 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
 
 <section class="band" id="features"><div class="wrap">
   <p class="eyebrow">What EMBER16 adds</p>
-  <h2>More of everything</h2>
-  <p class="intro">A third effect slot, MIDI effects, chords on the pads, longer patterns, generated polyrhythms, granular playback, motion recording, network audio and a lot more, all inside the SP-16's own workflow.</p>
+  <h2>In 1.1.3, today</h2>
+  <p class="intro">You can have all of this now. A third effect slot, MIDI effects, chords on the pads, longer patterns, generated polyrhythms, granular playback, motion recording, network audio and a lot more, all inside the SP-16's own workflow.</p>
 
   <div class="feat">
     <div><h3>Three effects per track, ten new ones</h3>
@@ -230,15 +256,6 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
   <p style="margin-top:26px"><a href="install/">Full install guide and questions</a></p>
 </div></section>
 
-<section class="band"><div class="wrap teaser">
-  <video src="media/coming-soon.mp4" poster="media/coming-soon-poster.jpg" autoplay muted loop playsinline aria-label="The EMBER16 start-up animation"></video>
-  <div>
-    <p class="eyebrow">Coming soon</p>
-    <h2>The preview edition</h2>
-    <p class="intro">EMBER16 runs on real hardware and is in testing now. The manual is already here, so you can see everything it does before the release.</p>
-    <div class="actions"><a class="btn btn-s" href="manual/#whats-new">What's new vs stock</a></div>
-  </div>
-</div></section>
 </main>
 
 <footer class="foot"><div class="wrap">
@@ -248,7 +265,6 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
   <nav aria-label="Footer"><a href="tour/">Tour</a><a href="manual/">Manual</a><a href="install/">Install</a><a href="build/">Download</a><a href="tester/">Testers</a><a href="privacy/">Privacy</a><a href="#" data-privacy-settings>Privacy settings</a></nav>
 </div></footer>
 
-<script src="countdown.js" defer></script>
 <script>
 // The start-up screen: pads 1-15 light from the bottom left, pad 16 (top right) catches like a coal and keeps glowing.
 (() => {
