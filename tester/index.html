@@ -65,8 +65,9 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
 
 <main class="wrap page">
   <p class="eyebrow">Testers</p>
-  <h1>Tester build</h1>
-  <p class="lead">The current EMBER16 tester package: the app, Ember16 boot, the synth guides, the README and the manual. Enter the passcode you were given.</p>
+  <h1>Test 2.0 inside your SP-16</h1>
+  <p class="lead">EMBER16 2.0 that starts without the stick. You put it inside your SP-16 yourself, and tell us how it went. Enter the passcode you were given.</p>
+  <p class="panel" style="padding:18px 20px"><b>This is a real test, so please read this first.</b> The last part is a firmware update that nobody has installed this way yet. If it goes wrong, or the power is lost halfway, your SP-16 may not start any more, and we cannot promise that we can repair it. You can also stop before that part. That already helps us a lot.</p>
   <form class="unlock" id="f" autocomplete="off">
     <label for="pc">Passcode</label>
     <div class="row">
@@ -75,7 +76,9 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
     </div>
     <p id="msg" role="status" aria-live="polite"></p>
   </form>
-  <p class="small">The file is unlocked here in your browser; the passcode is not sent anywhere. Unzip it, copy what is inside <code>stick/</code> to a FAT32 stick and follow README.txt. Please don't share the file or the passcode.</p>
+  <p class="small"><b>Using a stick you already have?</b> Copy all the new files onto it, so an older <code>autoexec.bin</code> is replaced. Your samples and other apps stay. When EMBER16 is inside, you can leave these files on the stick.</p>
+  <p class="small"><b>One more thing to try at the end:</b> switch on with the stick already in. Does EMBER16 still start normally?</p>
+  <p class="small">The file is unlocked here in your browser; the passcode is not sent anywhere. Unzip it and open <b>READ THIS FIRST</b>: it has every step. Please don't share the file or the passcode.</p>
 </main>
 
 <footer class="foot"><div class="wrap">
@@ -109,9 +112,9 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
       catch { (window.dataLayer = window.dataLayer || []).push({ event: "e16_tester_unlock", unlock_result: "wrong_passcode" }); say("That passcode didn't work. Check it and try again.", "bad"); return; }
       const url = URL.createObjectURL(new Blob([zip], { type: "application/zip" }));
       const a = document.createElement("a");
-      a.href = url; a.download = "EMBER16-tester.zip"; document.body.appendChild(a); a.click(); a.remove();
+      a.href = url; a.download = "EMBER16-2.0-inside-test.zip"; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
-      (window.dataLayer = window.dataLayer || []).push({ event: "e16_tester_unlock", unlock_result: "success" }); say("Unlocked. Your download has started (EMBER16-tester.zip).", "good");
+      (window.dataLayer = window.dataLayer || []).push({ event: "e16_tester_unlock", unlock_result: "success" }); say("Unlocked. Your download has started (EMBER16-2.0-inside-test.zip).", "good");
     } catch (err) {
       (window.dataLayer = window.dataLayer || []).push({ event: "e16_tester_unlock", unlock_result: "error" }); say("Something went wrong (" + (err && err.message ? err.message : err) + "). Try another browser.", "bad");
     } finally { go.disabled = false; }
