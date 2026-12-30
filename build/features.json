@@ -24,11 +24,12 @@
     { "key": "lengthPop",     "label": "PATTERN LENGTH pop-up",       "required": false, "needs": [] },
     { "key": "emberline",     "label": "EMBERLINE network audio",     "required": false, "needs": [] },
     { "key": "djKeyFollow",   "label": "Key from PRO DJ LINK",        "required": false, "needs": ["masterKey"] },
-    { "key": "chords",        "label": "CHORDS library + MIDI import", "required": false, "needs": [] }
+    { "key": "chords",        "label": "CHORDS library + MIDI import", "required": false, "needs": [] },
+    { "key": "globalKey",     "label": "GLOBAL KEY (KEY drives the notes)", "required": false, "needs": ["masterKey"] }
   ],
   "defaults": [
     { "key": "syncSource",          "values": ["INTERNAL", "PRO DJ LINK", "DIN MIDI", "USB MIDI", "ABLETON LINK"] },
-    { "key": "audioCores",          "values": ["BACKUP", "1 CORE", "ALL CORES"] },
+    { "key": "audioCores",          "values": ["ALL CORES", "BACKUP", "1 CORE"] },
     { "key": "waveformStyle",       "values": ["TWO TONE", "STOCK"] },
     { "key": "gpuGraphics",         "values": ["AUTO", "ON", "OFF"] },
     { "key": "muteMemory",          "values": ["PATTERN", "SCENE"] },
@@ -37,6 +38,6 @@
     { "key": "cpuMeter",            "values": ["OFF", "ON"] },
     { "key": "animatedFxIcons",     "values": ["ON", "OFF"] },
     { "key": "midiInToMidiTracks",  "values": ["ON", "OFF"] },
-    { "key": "theme",  "values": ["STOCK", "EMBER", "NIGHT", "CONTRAST"] }
+    { "key": "theme",  "values": ["DARK", "EMBER", "NIGHT", "CONTRAST", "DAY"] }
   ]
 }

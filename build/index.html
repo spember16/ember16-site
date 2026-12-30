@@ -53,7 +53,7 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
 .full-note ul { margin: 10px 0 12px; padding-left: 1.1em; }
 .full-note li::marker { color: var(--accent); }
 #steps { display: flex; flex-direction: column; gap: 16px; }
-#steps[hidden] { display: none; }
+#steps[hidden], [data-own][hidden] { display: none !important; }
 @media (max-width: 700px) { .choose { grid-template-columns: minmax(0, 1fr); } }
 .grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 22px; align-items: start; }
 .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
@@ -115,7 +115,7 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
   <nav class="nav-links" aria-label="Site">
     <a class="l" href="../#features">Features</a>
     <a class="l" href="../tour/">Tour</a>
-    <a class="l" href="../manual/">Manual</a>
+    <a class="l" href="../manual/2.0/">Manual</a>
     <a class="l" href="../install/">Install</a>
     <a class="l" href="../emberline/">EMBERLINE</a>
     <a class="l cta" href="./" aria-current="page">Download</a>
@@ -126,45 +126,45 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
   <div class="head">
     <p class="eyebrow">Download</p>
     <h1>Get EMBER16</h1>
-    <p>Take the full package, or choose the features you want. Everyone gets the same tested EMBER16; your choices go into a small settings file it reads at start. The zip is made here in your browser, and nothing you pick is sent anywhere.</p>
+    <p>Take the full package, or choose the features you want. Everyone gets the same EMBER16. What you pick stays in your browser and is not sent anywhere.</p>
   </div>
   <div class="choose" role="radiogroup" aria-label="Package">
-    <label class="pick"><input type="radio" name="kind" id="k-full" value="full" checked><span class="pick-b"><span class="eyebrow">Recommended</span><b>Full package</b><span class="pick-l">Every feature, the default settings and the whole synth library. One download, nothing to decide.</span><span class="pick-m" id="fullSize">about 13 MB</span></span></label>
+    <label class="pick"><input type="radio" name="kind" id="k-full" value="full" checked><span class="pick-b"><span class="eyebrow">Recommended</span><b>Full package</b><span class="pick-l">Every feature, the default settings and the whole synth library. One download, nothing to decide.</span><span class="pick-m" id="fullSize">about 23 MB</span></span></label>
     <label class="pick"><input type="radio" name="kind" id="k-custom" value="custom"><span class="pick-b"><span class="eyebrow">Your way</span><b>Custom package</b><span class="pick-l">Switch features off, set the starting settings, and take only the synths you own.</span><span class="pick-m">choose below</span></span></label>
   </div>
 
   <div class="grid">
     <div class="col" id="custom">
-      <div class="full-note panel" id="fullNote"><b>The full package includes</b><ul><li>EMBER16 with every feature switched on</li><li>The default starting settings (theme EMBER)</li><li>The whole <a href="https://midi.guide" rel="noopener">midi.guide</a> synth library</li><li>Ember16 boot, the launcher</li></ul><p class="note">Want less? Choose <a href="#" id="toCustom">Custom package</a> to pick.</p></div>
+      <div class="full-note panel" id="fullNote"><b>The full package includes</b><ul><li>EMBER16 with every feature switched on</li><li>The default starting settings (theme EMBER)</li><li>The whole <a href="https://midi.guide" rel="noopener">midi.guide</a> synth library</li><li>The start menu</li></ul><p class="note">Want less? Choose <a href="#" id="toCustom">Custom package</a> to pick.</p></div>
       <div id="steps" hidden>
       <section class="step panel">
         <h2><span class="n">01</span>Where it runs</h2>
         <div class="opts">
-          <label class="opt"><input type="radio" name="where" id="w-stick" value="stick" checked><span><b>From the stick</b><small>Plug the stick in and EMBER16 starts. Pull it and the unit's own software comes back.</small></span></label>
-          <label class="opt"><input type="radio" name="where" id="w-int" value="internal" disabled><span><b>Without a stick <span class="tag tag-test">later</span></b><small>Starting from the unit's own storage needs a one-time launcher update. It is still in testing and comes in a later release.</small></span></label>
+          <label class="opt"><input type="radio" name="where" id="w-stick" value="stick" checked><span><b>From the stick</b><small>Plug the stick in and EMBER16 starts. Switch on without it and your SP-16 starts its own software.</small></span></label>
+          <div class="opt"><span><b>Without a stick</b><small>Comes with a later version.</small></span></div>
         </div>
       </section>
 
       <section class="step panel">
         <h2><span class="n">02</span>Starting settings</h2>
-        <p class="hint">These only fill settings EMBER16 has not saved yet. Anything you change on the unit later always wins.</p>
+        <p class="hint">EMBER16 starts with these the first time. You can change them on the SP-16 whenever you like.</p>
         <div class="rows" id="defaults"></div>
       </section>
 
       <section class="step panel">
         <h2><span class="n">03</span>Features</h2>
-        <p class="hint">A feature you switch off is hidden from the pages and lists. Projects that already use it still open and play. Some features need others: switching one on also switches on what it needs.</p>
+        <p class="hint">A feature you switch off is hidden from the pages and lists. Projects that already use it still open and play. Some features need others, so those switch on with them.</p>
         <p class="toast" id="depnote" hidden></p>
         <div class="rows" id="features"></div>
       </section>
 
       <section class="step panel">
         <h2><span class="n">04</span>Your synths</h2>
-        <p class="hint">MIDI guides name your synth's parameters on the CC pages and power the SYNTH picker. The synth data comes from <a href="https://midi.guide" rel="noopener">midi.guide</a>, the open MIDI CC and NRPN database by <a href="https://github.com/pencilresearch/midi" rel="noopener">Pencil Research</a> and its contributors, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Thank you!</p>
+        <p class="hint">With this list you pick your synth by name, and its knobs are ready. It comes from <a href="https://midi.guide" rel="noopener">midi.guide</a>, an open list by <a href="https://github.com/pencilresearch/midi" rel="noopener">Pencil Research</a> and its contributors, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Thank you!</p>
         <div class="opts">
-          <label class="opt"><input type="radio" name="gmode" id="g-all" value="all" checked><span><b>The whole library</b><small id="g-all-s">Every synth and drum map, about 4 MB.</small></span></label>
+          <label class="opt"><input type="radio" name="gmode" id="g-all" value="all" checked><span><b>The whole library</b><small id="g-all-s">Every synth and drum machine, about 4 MB.</small></span></label>
           <label class="opt"><input type="radio" name="gmode" id="g-pick" value="pick"><span><b>Only the makers I own</b><small>A smaller stick and a shorter SYNTH list.</small></span></label>
-          <label class="opt"><input type="radio" name="gmode" id="g-none" value="none"><span><b>None</b><small>Add your own later in apps/sp16app/MIDI/Guides.</small></span></label>
+          <label class="opt"><input type="radio" name="gmode" id="g-none" value="none"><span><b>None</b><small>Add your own later in apps/sp16app612/MIDI/Guides.</small></span></label>
         </div>
         <div id="gpick" hidden>
           <div class="gtools"><input type="search" id="gq" placeholder="Find a maker or synth" aria-label="Find a maker or synth"><span class="note" id="gcount"></span></div>
@@ -174,25 +174,25 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
 
       <section class="step panel">
         <h2><span class="n">05</span>Plug-ins</h2>
-        <p class="hint">PLUGIN tracks and PLUGIN FX play CLAP plug-ins made for the SP-16. None are included: after copying the package, put the .clap files you download from their makers into <code>apps/sp16app/Plugins</code> on the stick.</p>
+        <p class="hint">EMBER16 can play plug-ins made for the SP-16. None are included. Download them from their makers and put them (.clap files) into the folder <code>Plugins</code> at the top of the stick.</p>
       </section>
       </div>
     </div>
 
     <aside>
-      <div class="card panel">
+      <div class="card panel" data-own hidden>
         <h3>On the stick <span class="size" id="size"></span></h3>
         <pre id="tree"></pre>
       </div>
-      <div class="card panel">
-        <h3>package.ini</h3>
+      <div class="card panel" data-own hidden>
+        <h3>Your choices (package.ini)</h3>
         <pre id="ini"></pre>
         <button class="copy" id="copyIni" type="button">Copy</button>
       </div>
       <div class="card panel">
         <button class="btn btn-p dl" id="dl" type="button" disabled><span data-countdown data-pre="Opens in" data-after="Download full package">Download full package</span></button>
-        <p class="note" id="dlnote">Downloads open Wednesday 16 December, 6:00 AM CST. Until then you can try your choices here and read the <a href="../manual/">manual</a>.</p>
-        <p class="note">EMBER16 1.1.3 is free software (AGPLv3). The complete source of this build: <a href="https://github.com/spember16/ember16" rel="noopener">github.com/spember16/ember16</a> (commit db559bf).</p>
+        <p class="note" id="dlnote">Unzip it and copy everything to the top level of a FAT32 stick.</p>
+        <p class="note">EMBER16 is free and open source. The source code: <a href="https://github.com/spember16/ember16" rel="noopener">EMBER16</a> (AGPL 3) and its <a href="https://github.com/labestiaroot/newkernel/tree/9d2faa6047a4bd74078aba8978f4d842619965f7" rel="noopener">Linux</a> (GPL 2). <a href="../notes/2.0/">Release notes</a>. The version before: <a href="../download/EMBER16-1.1.3.zip">1.1.3</a>.</p>
         <ol class="how" id="how"></ol>
       </div>
     </aside>
@@ -203,7 +203,7 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
   <p>EMBER16 is an independent app. It is not made, sold or endorsed by Pioneer DJ or AlphaTheta. TORAIZ, SP-16 and Pioneer DJ are trademarks of their owners.</p>
   <p class="credit">Synth data: <a href="https://midi.guide" rel="noopener">midi.guide</a> by <a href="https://github.com/pencilresearch/midi" rel="noopener">Pencil Research</a> and contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>.</p>
   <p class="credit">With contributions from <a href="https://github.com/hdslave" rel="noopener">hdslave</a> and <a href="https://github.com/labestiaroot" rel="noopener">labestiaroot</a>. Thank you!</p>
-  <nav aria-label="Footer"><a href="../tour/">Tour</a><a href="../">Home</a><a href="../manual/">Manual</a><a href="../install/">Install</a><a href="../tester/">Testers</a><a href="../privacy/">Privacy</a><a href="#" data-privacy-settings>Privacy settings</a></nav>
+  <nav aria-label="Footer"><a href="../tour/">Tour</a><a href="../">Home</a><a href="../manual/2.0/">Manual</a><a href="../install/">Install</a><a href="../tester/">Testers</a><a href="../privacy/">Privacy</a><a href="#" data-privacy-settings>Privacy settings</a></nav>
 </div></footer>
 
 <script src="../countdown.js" defer></script>
@@ -220,6 +220,7 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
     extraFxMod: "The LFO, envelope and aftertouch can move their knobs", grain: "Extra TIME STRETCH modes",
     grainMod: "GRAIN and WAVE knobs as LFO, envelope and aftertouch targets", midiFx: "ARP, NOTE ECHO, RATCHET and more on MIDI tracks",
     freeze: "Write what the MIDI FX play into the pattern", masterKey: "One key for the project, next to the tempo in BPM / QUANTIZE",
+    globalKey: "The key moves every melodic track: MIDI, plug-ins, instruments and pitched samples",
     followKey: "SCALE tracks follow the master key", motion: "Record knob, CC and touch strip moves in REC",
     motionMixer: "VOLUME, PAN and SEND lanes on the MIXER", follow: "NEXT, RANDOM, GOTO and more on patterns and scenes",
     pluginTracks: "CLAP instruments as a track type", pluginFx: "A CLAP effect after FX3 on any track",
@@ -294,32 +295,32 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
   });
 
   // ---- the download (opens at the countdown's end, 16 Dec 2026 6:00 AM CST = 12:00 UTC)
-  const LAUNCH = Date.UTC(2026, 11, 16, 12, 0, 0), ZIP = "../download/EMBER16-1.1.3.zip";
+  const LAUNCH = Date.UTC(2026, 11, 16, 12, 0, 0), ZIP = "../download/EMBER16-2.0.0.zip";
   const open = () => Date.now() >= LAUNCH;
-  function arm() { if (open()) { $("dl").disabled = false; $("dlnote").textContent = "EMBER16 1.1.3. Unzip it and copy everything to the top level of a FAT32 stick."; } }
+  function arm() { if (open()) { $("dl").disabled = false; $("dlnote").textContent = "EMBER16 2.0.0. Unzip it and copy everything to the top level of a FAT32 stick."; } }
   document.addEventListener("ember16:launch", arm);
   arm();
   function save(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
   $("dl").addEventListener("click", async () => {
     if (!open()) return;
     const makers = state.gmode === "all" ? "all" : state.gmode === "pick" ? String(state.makers.size) : "none";
-    if (state.kind === "full") { (window.dataLayer = window.dataLayer || []).push({ event: "e16_download", download_type: "full", guide_makers: "all" }); const a = document.createElement("a"); a.href = ZIP; a.download = "EMBER16-1.1.3.zip"; document.body.appendChild(a); a.click(); a.remove(); return; }
+    if (state.kind === "full") { (window.dataLayer = window.dataLayer || []).push({ event: "e16_download", download_type: "full", guide_makers: "all" }); const a = document.createElement("a"); a.href = ZIP; a.download = "EMBER16-2.0.0.zip"; document.body.appendChild(a); a.click(); a.remove(); return; }
     // custom: the full package with only the picked synth makers and your package.ini, made here in the browser
     const btn = $("dl"), label = btn.querySelector("[data-countdown]"), was = label.textContent;
     btn.disabled = true; label.textContent = "Making your package...";
     try {
       const zip = await JSZip.loadAsync(await (await fetch(ZIP)).arrayBuffer());
       const keep = new Set(state.gmode === "all" ? MAKERS : state.gmode === "pick" ? [...state.makers] : []);
-      const G = "PIONEER DJ SAMPLER/MIDI/Guides/";
+      const G = "apps/sp16app612/MIDI/Guides/";
       Object.keys(zip.files).forEach((n) => {
         if (!n.startsWith(G)) return;
         const rest = n.slice(G.length), maker = rest.split("/")[0];
         if (!rest.includes("/")) { if (keep.size === 0 && !rest.startsWith("README") && !rest.startsWith("LICENSE")) zip.remove(n); return; }   // the library's own README / LICENSE stay
         if (!keep.has(maker)) zip.remove(n);
       });
-      zip.file("apps/sp16app/package.ini", $("ini").textContent + "\n");
-      if (state.features.pluginTracks || state.features.pluginFx) zip.folder("apps/sp16app/Plugins");
-      save(await zip.generateAsync({ type: "blob", compression: "DEFLATE" }), "EMBER16-1.1.3-custom.zip");
+      zip.file("apps/sp16app612/package.ini", $("ini").textContent + "\n");
+      zip.remove("apps/sp16app612/files.sha256");              // the list of the full package's files
+      save(await zip.generateAsync({ type: "blob", compression: "DEFLATE" }), "EMBER16-2.0.0-custom.zip");
       (window.dataLayer = window.dataLayer || []).push({ event: "e16_download", download_type: "custom", guide_makers: makers });
     } catch (e) { (window.dataLayer = window.dataLayer || []).push({ event: "e16_download_error", error_message: String(e && e.message || e).slice(0, 100) }); alert("Could not make the package: " + e.message + ". Try the full package."); }
     btn.disabled = false; label.textContent = was;
@@ -327,7 +328,7 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
 
   function render() {
     const full = state.kind === "full";
-    $("steps").hidden = full; $("fullNote").hidden = !full;
+    $("steps").hidden = full; $("fullNote").hidden = !full; document.querySelectorAll("[data-own]").forEach((e) => { e.hidden = full; });
     { const sp = $("dl").querySelector("[data-countdown]"), label = full ? "Download full package" : "Download custom package";   // the countdown's end label
       sp.dataset.after = label; if (Date.now() >= Date.UTC(2026, 11, 16, 12, 0, 0)) sp.textContent = label; }
     if (full) {                                                  // the full package: everything on, the defaults, every guide
@@ -336,8 +337,8 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
       state.gmode = "all"; $("g-all").checked = true; $("gpick").hidden = true; $("depnote").hidden = true;
     }
     FEATURES.forEach((f) => { const i = $("f-" + f.key); if (i) i.checked = state.features[f.key]; });
-    const L = ["autoexec.bin            Ember16 boot", "bootmenu.conf", "apps/", "  sp16app/", "    sp16app             EMBER16", "    app.ini", "    package.ini         your choices"];
-    let mb = 9.0;
+    const L = ["autoexec.bin            Ember16 boot", "bootmenu.conf", "apps/", "  sp16app612/", "    bin/                EMBER16", "    app.ini", "    package.ini         your choices"];
+    let mb = 18.9;
     const makers = state.gmode === "all" ? MAKERS : state.gmode === "pick" ? MAKERS.filter((m) => state.makers.has(m)) : [];
     if (makers.length) {
       const n = makers.reduce((a, m) => a + GJ[m].synths.length + GJ[m].drums.length, 0);
@@ -345,8 +346,8 @@ ol.how { margin: 0; padding-left: 1.2em; font-size: 15px; display: flex; flex-di
       makers.slice(0, 4).forEach((m) => L.push(`      ${m}/`)); if (makers.length > 4) L.push(`      …`);
       mb += n * 0.0087;
     }
-    if (state.features.pluginTracks || state.features.pluginFx) L.push("    Plugins/            your .clap files");
-    L.push("README.txt", "LICENSES/");
+    if (state.features.pluginTracks || state.features.pluginFx) L.push("Plugins/                your .clap files");
+    L.push("kernel/                 Linux 6.12", "README.txt");
     $("tree").textContent = L.join("\n");
     $("size").textContent = `about ${mb.toFixed(1)} MB`;
     if (full) $("fullSize").textContent = `about ${mb.toFixed(1)} MB`;

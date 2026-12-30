@@ -62,7 +62,7 @@ details p { margin: 0 0 16px; color: var(--muted); max-width: 64ch; }
   <nav class="nav-links" aria-label="Site">
     <a class="l" href="../#features">Features</a>
     <a class="l" href="../tour/">Tour</a>
-    <a class="l" href="../manual/">Manual</a>
+    <a class="l" href="../manual/2.0/">Manual</a>
     <a class="l" href="./" aria-current="page">Install</a>
     <a class="l" href="../emberline/">EMBERLINE</a>
     <a class="l cta" href="../build/">Download</a>
@@ -72,45 +72,48 @@ details p { margin: 0 0 16px; color: var(--muted); max-width: 64ch; }
 <main class="wrap page">
   <p class="eyebrow">Install</p>
   <h1>Put EMBER16 on a stick</h1>
-  <p class="lead">EMBER16 runs from a USB stick. Nothing on your SP-16 is flashed or replaced, and pulling the stick brings back the unit's own software.</p>
+  <p class="lead">EMBER16 starts from a USB stick, and nothing inside your SP-16 changes.</p>
 
   <h2>What you need</h2>
   <div class="need panel">
-    <div><span>A TORAIZ SP-16 on the stock 1.60 software.</span></div>
+    <div><span>A TORAIZ SP-16 with software 1.60 from Pioneer DJ.</span></div>
     <div><span>A USB stick or SSD formatted as FAT32. On a Mac: Disk Utility › Erase › MS-DOS (FAT), Master Boot Record.</span></div>
     <div><span>The full package or your own, from the <a href="../build/">download page</a>.</span></div>
   </div>
 
-  <h2>Install</h2>
+  <h2>Start it from the stick</h2>
   <ol class="steps">
     <li class="panel"><div><b>Copy the package</b><p>Unzip it and copy everything inside to the top level of the stick: <code>autoexec.bin</code>, <code>bootmenu.conf</code>, the <code>apps</code> folder and the rest. Eject the stick properly.</p></div></li>
     <li class="panel"><div><b>Switch on without the stick</b><p>Switch the SP-16 on with the power switch on the rear panel and wait for its HOME screen.</p></div></li>
-    <li class="panel"><div><b>Plug the stick in</b><p>After a few seconds the Ember16 boot screen appears and EMBER16 starts by itself. While your project loads, the pads light up one by one.</p></div></li>
+    <li class="panel"><div><b>Plug the stick in</b><p>After a few seconds the EMBER16 start screen appears and EMBER16 starts by itself. While your project loads, the pads light up one by one.</p></div></li>
     <li class="panel"><div><b>Play</b><p>The first start opens your last project. Start with the speakers turned down the first time.</p></div></li>
   </ol>
 
-  <h2>The boot menu</h2>
+  <h2>The start menu</h2>
   <ol class="steps">
-    <li class="panel"><div><b>Hold <kbd>MODE</kbd> while you plug the stick in</b><p>Keep holding until the Ember16 boot screen shows. The menu appears instead of starting EMBER16 straight away.</p></div></li>
-    <li class="panel"><div><b>Choose</b><p>Turn the rotary selector to choose, push it or press <kbd>PLAY</kbd> to start. Press <kbd>BACK</kbd> twice for the unit's own software.</p></div></li>
-    <li class="panel"><div><b>Quit EMBER16</b><p>Hold <kbd>SHIFT</kbd> + <kbd>BACK</kbd> for 2 seconds. It asks first if the project has unsaved changes.</p></div></li>
+    <li class="panel"><div><b>Open it</b><p>Press any button or touch the screen during the short countdown. The menu stays instead of starting EMBER16.</p></div></li>
+    <li class="panel"><div><b>Choose</b><p>Turn the rotary selector to choose, push it or press <kbd>PLAY</kbd> to start. Press <kbd>BACK</kbd> twice for the SP-16's own software.</p></div></li>
+    <li class="panel"><div><b>Quit EMBER16</b><p>Hold <kbd>SHIFT</kbd> + <kbd>BACK</kbd> for 2 seconds. It asks first if the project has unsaved changes. The start menu comes back, and EMBER16 starts again from there in seconds.</p></div></li>
+    <li class="panel"><div><b>Take the stick out</b><p>Hold <kbd>USB STOP</kbd>. The USB light flashes, then goes off. Now it is safe to pull the stick.</p></div></li>
   </ol>
 
   <h2>Questions</h2>
-  <details><summary>Is it safe for my unit?</summary><p>EMBER16 starts from the stick through the update mechanism the SP-16 already has for USB sticks. It never writes to the unit's system memory, and it only ever stops the stock software the safe way. If anything goes wrong while starting, the unit's own software comes back.</p></details>
-  <details><summary>How do I go back to stock?</summary><p>Pull the stick out, or press BACK twice in the boot menu. Switching the unit off and on without the stick always starts the stock software.</p></details>
-  <details><summary>Will my projects still work on stock?</summary><p>Yes. Projects saved in EMBER16 open on the stock software, which plays what it knows: bars 1-4 of long patterns, every track at the pattern's length, one bus effect. Our extras are kept in a file next to the project and come back the next time EMBER16 opens it.</p></details>
-  <details><summary>What is different from stock?</summary><p>See <a href="../manual/#whats-new">What's new</a> in the manual: every new and changed function, chapter by chapter. Two defaults differ: MUTE / SOLO MEMORY is PATTERN and MIDI IN TO MIDI TRACKS is ON. Both can be set back in UTILITY.</p></details>
-  <details><summary>Can it start without the stick?</summary><p>Not yet. Starting from the unit's own storage needs a one-time launcher update that is still in testing. It will come in a later release.</p></details>
+  <details><summary>Is it safe for my SP-16?</summary><p>EMBER16 is loaded from the stick each time. It changes nothing in the SP-16's own software. If something goes wrong while it starts, switch off, take the stick out and switch on: your SP-16 is as it was.</p></details>
+  <details><summary>How do I go back to the SP-16's own software?</summary><p>Press BACK twice in the start menu. Or switch off and on without the stick.</p></details>
+  <details><summary>I have EMBER16 1.x on my stick. How do I update?</summary><p>Copy your projects and samples to a computer first. Then copy everything from the 2.0 package to the top level of the stick. Choose Merge on a Mac (never Replace) and Yes on Windows. Your projects, samples and settings stay.</p></details>
+  <details><summary>Why does 2.0 bring its own Linux?</summary><p>A newer Linux makes plug-ins, the faster start menu and more possible. It is loaded at every start and changes nothing inside your SP-16. EMBER16 1.1.3 is the last version without it.</p></details>
+  <details><summary>Will my projects still work on the SP-16's own software?</summary><p>Yes. Projects saved in EMBER16 open there, and it plays what it knows: bars 1-4 of long patterns, every track at the pattern's length, one effect on the mix. Our extras are kept in a file next to the project and come back the next time EMBER16 opens it.</p></details>
+  <details><summary>What works differently?</summary><p>See <a href="../manual/">the manual</a>: what is new or changed is marked, chapter by chapter. The <a href="../notes/2.0/">release notes</a> have the short version. Three things start out different: MUTE lets a track ring out, each pattern remembers its own mutes, and notes from MIDI IN also play your MIDI tracks. You can set all three back in UTILITY.</p></details>
+  <details><summary>Can it start without the stick?</summary><p>Not yet. It needs a small firmware update, and we want to test that well first. It comes with a later version.</p></details>
   <details><summary>Something went wrong. What do I send?</summary><p>On the stick: <code>sp16app-data/sp16app.log</code>, <code>sp16app-data/sp16app.log.1</code> and <code>bootmenu.log</code>. Note what you did just before, and the time.</p></details>
-  <details><summary>USB MASS STORAGE mode doesn't work</summary><p>It is not in EMBER16 yet. To copy files from a computer to the internal memory, quit to the boot menu and use the unit's own software, or use the FILES app with a stick.</p></details>
+  <details><summary>USB MASS STORAGE mode doesn't work</summary><p>It is not in EMBER16 yet. To copy files from a computer to the internal memory, quit to the start menu and use the SP-16's own software, or use the FILES app with a stick.</p></details>
 </main>
 
 <footer class="foot"><div class="wrap">
   <p>EMBER16 is an independent app. It is not made, sold or endorsed by Pioneer DJ or AlphaTheta. TORAIZ, SP-16 and Pioneer DJ are trademarks of their owners.</p>
   <p class="credit">Synth data: <a href="https://midi.guide" rel="noopener">midi.guide</a> by <a href="https://github.com/pencilresearch/midi" rel="noopener">Pencil Research</a> and contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>.</p>
   <p class="credit">With contributions from <a href="https://github.com/hdslave" rel="noopener">hdslave</a> and <a href="https://github.com/labestiaroot" rel="noopener">labestiaroot</a>. Thank you!</p>
-  <nav aria-label="Footer"><a href="../tour/">Tour</a><a href="../">Home</a><a href="../manual/">Manual</a><a href="../build/">Download</a><a href="../tester/">Testers</a><a href="../privacy/">Privacy</a><a href="#" data-privacy-settings>Privacy settings</a></nav>
+  <nav aria-label="Footer"><a href="../tour/">Tour</a><a href="../">Home</a><a href="../manual/2.0/">Manual</a><a href="../build/">Download</a><a href="../tester/">Testers</a><a href="../privacy/">Privacy</a><a href="#" data-privacy-settings>Privacy settings</a></nav>
 </div></footer>
 <script src="../consent.js" defer></script>
 </body>
