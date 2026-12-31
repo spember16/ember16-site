@@ -89,10 +89,10 @@ code { font: 500 15px var(--f-mono); }
   <p class="lead">Your SP-16's audio on your computer over one network cable. No audio interface, no audio cables, and every track arrives on its own channel in your DAW.</p>
 
   <div class="dl">
-    <a class="btn btn-p" href="https://github.com/spember16/ember16-bridge/releases/download/v0.2.1/EMBERLINE-Bridge-0.2.1-macOS.zip"><span>Bridge for Mac</span><small>Intel and Apple Silicon · macOS 11+</small></a>
-    <a class="btn btn-s" href="https://github.com/spember16/ember16-bridge/releases/download/v0.2.1/EMBERLINE-Bridge-0.2.1-Windows.zip"><span>Bridge for Windows</span><small>64-bit</small></a>
+    <a class="btn btn-p" href="https://github.com/spember16/ember16-bridge/releases/download/v0.2.2/EMBERLINE-Bridge-0.2.2-macOS.zip"><span>Bridge for Mac</span><small>Intel and Apple Silicon · macOS 11+</small></a>
+    <a class="btn btn-s" href="https://github.com/spember16/ember16-bridge/releases/download/v0.2.2/EMBERLINE-Bridge-0.2.2-Windows.zip"><span>Bridge for Windows</span><small>64-bit</small></a>
   </div>
-  <p class="dlnote">EMBERLINE Bridge 0.2.1, free and open source. <a href="https://github.com/spember16/ember16-bridge/releases/latest">Release notes and all versions</a>. EMBERLINE itself is part of EMBER16: <a href="../build/">get EMBER16</a>.</p>
+  <p class="dlnote">EMBERLINE Bridge 0.2.2, free and open source. <b>New: play EMBER16 with an Ableton Push 2.</b> <a href="https://github.com/spember16/ember16-bridge/releases/latest">Release notes and all versions</a>. EMBERLINE itself is part of EMBER16: <a href="../build/">get EMBER16</a>.</p>
 
   <figure class="shot"><img src="../img/shots/emberline_bridge.png" alt="EMBERLINE Bridge receiving all 16 tracks from the SP-16, shown as the 4 by 4 pads with level meters" width="980" height="700" loading="lazy"><figcaption>EMBERLINE Bridge receiving TRACKS: the master and all 16 tracks, laid out like the SP-16's pads.</figcaption></figure>
 
@@ -118,6 +118,16 @@ code { font: 500 15px var(--f-mono); }
     <li class="panel"><div><b>Or skip the DAW</b><p>The Bridge records by itself: press REC for one 24-bit WAV per track plus the master, all starting on the same sample, in a dated folder per take.</p></div></li>
   </ol>
 
+  <h2 id="push2">Play EMBER16 with a Push 2</h2>
+  <p>With an Ableton Push 2 on your computer, the Bridge turns it into a second front panel for the SP-16: pads, buttons, knobs, touch strip, lights and the display.</p>
+  <ol class="steps">
+    <li class="panel"><div><b>On the SP-16</b><p>Open <kbd>UTILITY</kbd> › PLAYING and set <kbd>PUSH 2</kbd> to VIA BRIDGE. You need EMBER16 2.0 or newer, and the computer and the SP-16 on the same network, best with cables.</p></div></li>
+    <li class="panel"><div><b>In the Bridge</b><p>Under PUSH 2, switch on <strong>Push 2 to EMBER16</strong>.</p></div></li>
+    <li class="panel"><div><b>With Live closed</b><p>Also switch on <strong>Push without Live</strong>. Push shows EMBER16 at once.</p></div></li>
+    <li class="panel"><div><b>With Live open</b><p>Press <kbd>User</kbd> on Push to play EMBER16, and again to go back to Live. In Live's MIDI settings, switch Track, Sync and Remote off for the Push 2 User Port. Live keeps Push's display.</p></div></li>
+  </ol>
+  <p class="dlnote">Push plugged straight into the SP-16 needs no Bridge: set PUSH 2 to USB. The Push display on Windows is new and not tried with a real Push 2 yet, so tell us how it goes.</p>
+
   <h2>What the Bridge does</h2>
   <ul class="feat">
     <li><strong>Routing:</strong> each track and the master to any pair of outputs; fold any pair to mono.</li>
@@ -129,13 +139,13 @@ code { font: 500 15px var(--f-mono); }
   </ul>
 
   <h2>Questions</h2>
-  <details><summary>The Mac says the app "is damaged and can't be opened"</summary><p>That was version 0.2.0. Download 0.2.1 above. To keep an older copy working, run <code>xattr -cr "/Applications/EMBERLINE Bridge.app"</code> in Terminal once, then open it.</p></details>
+  <details><summary>The Mac says the app "is damaged and can't be opened"</summary><p>That was version 0.2.0. Download the version above. To keep an older copy working, run <code>xattr -cr "/Applications/EMBERLINE Bridge.app"</code> in Terminal once, then open it.</p></details>
   <details><summary>The pads stay dark (no audio arrives)</summary><p>Check that SEND is on and SEND TO names this computer, and that both are on the same network. If your computer has a firewall, allow EMBERLINE Bridge (it listens on UDP port 6980). Only one app can listen on that port at a time, so close Voicemeeter or another VBAN app first; the Bridge tells you when the port is busy.</p></details>
-  <details><summary>I hear gaps or clicks</summary><p>Use a network cable if you can. On Wi-Fi, raise the receive buffer in the Bridge until the gaps stop.</p></details>
+  <details><summary>I hear gaps or clicks</summary><p>Get version 0.2.2 or newer: it fixes heavy crackling with TRACKS, when all 16 tracks are on. Then use a network cable if you can. On Wi-Fi, raise the receive buffer in the Bridge until the gaps stop.</p></details>
   <details><summary>How much delay does it add?</summary><p>The Bridge's receive buffer is 10 ms by default and shown in the app. Your audio device, any virtual cable and your DAW add their own on top.</p></details>
   <details><summary>It stopped sending after a while</summary><p>EMBERLINE goes quiet by itself after 20 minutes without sound and starts again with the first sound (UTILITY › NETWORK AUDIO › SLEEP WHEN SILENT). Set SEND to OFF to stop it completely.</p></details>
   <details><summary>Can I use other VBAN apps instead?</summary><p>Yes. EMBERLINE is standard VBAN, so Voicemeeter, VB-Audio Matrix and other VBAN receivers work too. The streams are named <code>SP16-MASTER</code>, <code>SP16-T01-04</code> to <code>SP16-T13-16</code> (four stereo tracks each) in TRACKS, and <code>SP16-OUTS</code> in OUTPUTS.</p></details>
-  <details><summary>Does it work with DriftOS?</summary><p>EMBER16 and hdslave's <a href="https://github.com/hdslave/DriftOS" rel="noopener">DriftOS</a> work side by side. Receiving DriftOS's network audio (<a href="https://github.com/hdslave/SPante" rel="noopener">SPante</a>, the format hdslave's DriftNet uses) is coming to the EMBERLINE Bridge.</p></details>
+  <details><summary>Does it work with DriftOS?</summary><p>EMBER16 and hdslave's <a href="https://github.com/hdslave/DriftOS" rel="noopener">DriftOS</a> work side by side. Receiving DriftOS's network audio (<a href="https://github.com/hdslave/SPante" rel="noopener">SPante</a>, the format hdslave's DriftNet uses) is in the Bridge from 0.2.2: pick <strong>DriftOS</strong> at the top right. It has not been tried with a real DriftOS unit yet.</p></details>
   <details><summary>Is the Bridge's source available?</summary><p>Yes, under the same licence as EMBER16 (AGPL-3.0): <a href="https://github.com/spember16/ember16-bridge" rel="noopener">github.com/spember16/ember16-bridge</a>.</p></details>
 </main>
 
