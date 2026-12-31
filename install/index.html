@@ -83,21 +83,24 @@ details p { margin: 0 0 16px; color: var(--muted); max-width: 64ch; }
 
   <h2>Start it from the stick</h2>
   <ol class="steps">
-    <li class="panel"><div><b>Copy the package</b><p>Unzip it and copy everything inside to the top level of the stick: <code>autoexec.bin</code>, <code>bootmenu.conf</code>, the <code>apps</code> folder and the rest. Eject the stick properly.</p></div></li>
+    <li class="panel"><div><b>Copy the package</b><p>Unzip it on your computer and copy everything inside to the top level of the stick: <code>autoexec.bin</code>, <code>bootmenu.conf</code>, the <code>apps</code> folder and the rest. Eject the stick properly.</p></div></li>
     <li class="panel"><div><b>Switch on without the stick</b><p>Switch the SP-16 on with the power switch on the rear panel and wait for its HOME screen.</p></div></li>
-    <li class="panel"><div><b>Plug the stick in</b><p>After a few seconds the EMBER16 start screen appears and EMBER16 starts by itself. While your project loads, the pads light up one by one.</p></div></li>
+    <li class="panel"><div><b>Plug the stick in</b><p>The start menu appears. Turn the rotary selector to EMBER16 and press <kbd>PLAY</kbd>. While your project loads, the pads light up one by one.</p></div></li>
     <li class="panel"><div><b>Play</b><p>The first start opens your last project. Start with the speakers turned down the first time.</p></div></li>
   </ol>
 
   <h2>The start menu</h2>
   <ol class="steps">
-    <li class="panel"><div><b>Open it</b><p>Press any button or touch the screen during the short countdown. The menu stays instead of starting EMBER16.</p></div></li>
+    <li class="panel"><div><b>It comes first</b><p>It lists EMBER16, other apps on the stick such as DriftOS, and the SP-16's own software.</p></div></li>
     <li class="panel"><div><b>Choose</b><p>Turn the rotary selector to choose, push it or press <kbd>PLAY</kbd> to start. Press <kbd>BACK</kbd> twice for the SP-16's own software.</p></div></li>
+    <li class="panel"><div><b>Let one start by itself</b><p>Choose SET DEFAULT, the last row, and pick EMBER16 or another app. It then starts after 5 seconds. Any button in that time brings the menu back.</p></div></li>
     <li class="panel"><div><b>Quit EMBER16</b><p>Hold <kbd>SHIFT</kbd> + <kbd>BACK</kbd> for 2 seconds. It asks first if the project has unsaved changes. The start menu comes back, and EMBER16 starts again from there in seconds.</p></div></li>
     <li class="panel"><div><b>Take the stick out</b><p>Hold <kbd>USB STOP</kbd>. The USB light flashes, then goes off. Now it is safe to pull the stick.</p></div></li>
   </ol>
 
   <h2>Questions</h2>
+  <details><summary>I have 2.0.0. Do I need 2.0.1?</summary><p>Yes, please update. 2.0.0 could not open the SP-16's own storage: projects and samples there were missing, and a project you saved there was gone after switching off. Copy everything from the new package over the old files (Merge on a Mac, Yes on Windows). The project you had open last comes back at the first start: press SAVE to keep it.</p></details>
+  <details><summary>My Mac says it cannot unzip onto the stick</summary><p>Unzip the package on your Mac first, for example on the Desktop. Then copy what is inside to the stick.</p></details>
   <details><summary>Is it safe for my SP-16?</summary><p>EMBER16 is loaded from the stick each time. It changes nothing in the SP-16's own software. If something goes wrong while it starts, switch off, take the stick out and switch on: your SP-16 is as it was.</p></details>
   <details><summary>How do I go back to the SP-16's own software?</summary><p>Press BACK twice in the start menu. Or switch off and on without the stick.</p></details>
   <details><summary>I have EMBER16 1.x on my stick. How do I update?</summary><p>Copy your projects and samples to a computer first. Then copy everything from the 2.0 package to the top level of the stick. Choose Merge on a Mac (never Replace) and Yes on Windows. Your projects, samples and settings stay.</p></details>
