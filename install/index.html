@@ -83,23 +83,31 @@ details p { margin: 0 0 16px; color: var(--muted); max-width: 64ch; }
 
   <h2>Start it from the stick</h2>
   <ol class="steps">
-    <li class="panel"><div><b>Copy the package</b><p>Unzip it on your computer and copy everything inside to the top level of the stick: <code>autoexec.bin</code>, <code>bootmenu.conf</code>, the <code>apps</code> folder and the rest. Eject the stick properly.</p></div></li>
+    <li class="panel"><div><b>Copy the package</b><p>Unzip it on your computer and copy everything inside to the top level of the stick: <code>autoexec.bin</code>, the folders <code>apps</code> and <code>kernel</code>, and the rest. Eject the stick properly.</p></div></li>
     <li class="panel"><div><b>Switch on without the stick</b><p>Switch the SP-16 on with the power switch on the rear panel and wait for its HOME screen.</p></div></li>
-    <li class="panel"><div><b>Plug the stick in</b><p>The start menu appears. Turn the rotary selector to EMBER16 and press <kbd>PLAY</kbd>. While your project loads, the pads light up one by one.</p></div></li>
+    <li class="panel"><div><b>Plug the stick in</b><p>The start menu appears. Tap EMBER16, or turn the rotary selector to it and push. While your project loads, the pads light up one by one.</p></div></li>
     <li class="panel"><div><b>Play</b><p>The first start opens your last project. Start with the speakers turned down the first time.</p></div></li>
   </ol>
 
   <h2>The start menu</h2>
   <ol class="steps">
-    <li class="panel"><div><b>It comes first</b><p>It lists EMBER16, other apps on the stick such as DriftOS, and the SP-16's own software.</p></div></li>
-    <li class="panel"><div><b>Choose</b><p>Turn the rotary selector to choose, push it or press <kbd>PLAY</kbd> to start. Press <kbd>BACK</kbd> twice for the SP-16's own software.</p></div></li>
-    <li class="panel"><div><b>Let one start by itself</b><p>Choose SET DEFAULT, the last row, and pick EMBER16 or another app. It then starts after 5 seconds. Any button in that time brings the menu back.</p></div></li>
+    <li class="panel"><div><b>It comes first</b><p>It lists EMBER16, other apps on the stick such as DriftOS, and the SP-16's own software. EMBER16 and DriftOS share this menu.</p></div></li>
+    <li class="panel"><div><b>Choose</b><p>Tap an app to start it, or turn the rotary selector and push. Press <kbd>BACK</kbd> twice for the SP-16's own software.</p></div></li>
+    <li class="panel"><div><b>Let one start by itself</b><p>The app you used last starts after a few seconds, unless you touch something. Settings, the last row, changes that: always the same app, or nothing until you choose.</p></div></li>
     <li class="panel"><div><b>Quit EMBER16</b><p>Hold <kbd>SHIFT</kbd> + <kbd>BACK</kbd> for 2 seconds. It asks first if the project has unsaved changes. The start menu comes back, and EMBER16 starts again from there in seconds.</p></div></li>
     <li class="panel"><div><b>Take the stick out</b><p>Hold <kbd>USB STOP</kbd>. The USB light flashes, then goes off. Now it is safe to pull the stick.</p></div></li>
   </ol>
 
+  <h2>Update it</h2>
+  <ol class="steps">
+    <li class="panel"><div><b>From 2.0.1 or older: once by hand</b><p>Unzip the package on your computer and copy everything over the old files. Choose Merge on a Mac (never Replace) and Yes on Windows. Your projects, samples and settings stay.</p></div></li>
+    <li class="panel"><div><b>From 2.0.2 on: the folder updates</b><p>Put the new ZIP, unopened, in the folder <code>updates</code> on the stick. The start menu installs it at the next start and keeps the version before.</p></div></li>
+  </ol>
+
   <h2>Questions</h2>
-  <details><summary>I have 2.0.0. Do I need 2.0.1?</summary><p>Yes, please update. 2.0.0 could not open the SP-16's own storage: projects and samples there were missing, and a project you saved there was gone after switching off. Copy everything from the new package over the old files (Merge on a Mac, Yes on Windows). The project you had open last comes back at the first start: press SAVE to keep it.</p></details>
+  <details><summary>How do I delete a sample?</summary><p>In the LIBRARY (TRACK MENU › BROWSE), go to the sound or folder, hold <kbd>SHIFT</kbd> and push the rotary selector. Choose DELETE. EMBER16 tells you first if a project uses it. Deleted things go to the TRASH in the FILES app, where you can restore them or empty it.</p></details>
+  <details><summary>Where is everything on the stick?</summary><p><code>apps</code>: the apps, one folder each. <code>data</code>: their settings. <code>Plugins</code>: your plug-ins, for every app. <code>updates</code>: put new ZIPs here. <code>PIONEER DJ SAMPLER</code>: your projects and samples. EMBER16, DriftOS and others share these places.</p></details>
+  <details><summary>I have 2.0.0. Do I need the update?</summary><p>Yes, please update. 2.0.0 could not open the SP-16's own storage: projects and samples there were missing, and a project you saved there was gone after switching off. Copy everything from the new package over the old files (Merge on a Mac, Yes on Windows). The project you had open last comes back at the first start: press SAVE to keep it.</p></details>
   <details><summary>My Mac says it cannot unzip onto the stick</summary><p>Unzip the package on your Mac first, for example on the Desktop. Then copy what is inside to the stick.</p></details>
   <details><summary>Is it safe for my SP-16?</summary><p>EMBER16 is loaded from the stick each time. It changes nothing in the SP-16's own software. If something goes wrong while it starts, switch off, take the stick out and switch on: your SP-16 is as it was.</p></details>
   <details><summary>How do I go back to the SP-16's own software?</summary><p>Press BACK twice in the start menu. Or switch off and on without the stick.</p></details>
@@ -108,7 +116,7 @@ details p { margin: 0 0 16px; color: var(--muted); max-width: 64ch; }
   <details><summary>Will my projects still work on the SP-16's own software?</summary><p>Yes. Projects saved in EMBER16 open there, and it plays what it knows: bars 1-4 of long patterns, every track at the pattern's length, one effect on the mix. Our extras are kept in a file next to the project and come back the next time EMBER16 opens it.</p></details>
   <details><summary>What works differently?</summary><p>See <a href="../manual/">the manual</a>: what is new or changed is marked, chapter by chapter. The <a href="../notes/2.0/">release notes</a> have the short version. Three things start out different: MUTE lets a track ring out, each pattern remembers its own mutes, and notes from MIDI IN also play your MIDI tracks. You can set all three back in UTILITY.</p></details>
   <details><summary>Can it start without the stick?</summary><p>Not yet. It needs a small firmware update, and we want to test that well first. It comes with a later version.</p></details>
-  <details><summary>Something went wrong. What do I send?</summary><p>On the stick: <code>sp16app-data/sp16app.log</code>, <code>sp16app-data/sp16app.log.1</code> and <code>bootmenu.log</code>. Note what you did just before, and the time.</p></details>
+  <details><summary>Something went wrong. What do I send?</summary><p>On the stick: <code>data/ember16/sp16app.log</code>, <code>data/bootmenu/log.txt</code> and <code>k612-init.log</code>. Note what you did just before, and the time.</p></details>
   <details><summary>USB MASS STORAGE mode doesn't work</summary><p>It is not in EMBER16 yet. To copy files from a computer to the internal memory, quit to the start menu and use the SP-16's own software, or use the FILES app with a stick.</p></details>
 </main>
 
