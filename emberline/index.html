@@ -89,10 +89,10 @@ code { font: 500 15px var(--f-mono); }
   <p class="lead">Your SP-16's audio on your computer over one network cable. No audio interface, no audio cables, and every track arrives on its own channel in your DAW.</p>
 
   <div class="dl">
-    <a class="btn btn-p" href="https://github.com/spember16/ember16-bridge/releases/download/v0.2.2/EMBERLINE-Bridge-0.2.2-macOS.zip"><span>Bridge for Mac</span><small>Intel and Apple Silicon · macOS 11+</small></a>
-    <a class="btn btn-s" href="https://github.com/spember16/ember16-bridge/releases/download/v0.2.2/EMBERLINE-Bridge-0.2.2-Windows.zip"><span>Bridge for Windows</span><small>64-bit</small></a>
+    <a class="btn btn-p" href="https://github.com/spember16/ember16-bridge/releases/download/v0.2.3/EMBERLINE-Bridge-0.2.3-macOS.zip"><span>Bridge for Mac</span><small>Intel and Apple Silicon · macOS 11+</small></a>
+    <a class="btn btn-s" href="https://github.com/spember16/ember16-bridge/releases/download/v0.2.3/EMBERLINE-Bridge-0.2.3-Windows.zip"><span>Bridge for Windows</span><small>64-bit</small></a>
   </div>
-  <p class="dlnote">EMBERLINE Bridge 0.2.2, free and open source. <b>New: play EMBER16 with an Ableton Push 2.</b> <a href="https://github.com/spember16/ember16-bridge/releases/latest">Release notes and all versions</a>. EMBERLINE itself is part of EMBER16: <a href="../build/">get EMBER16</a>.</p>
+  <p class="dlnote">EMBERLINE Bridge 0.2.3, free and open source. <b>New: no more crackling with many tracks on, also on older computers.</b> <a href="https://github.com/spember16/ember16-bridge/releases/latest">Release notes and all versions</a>. EMBERLINE itself is part of EMBER16: <a href="../build/">get EMBER16</a>.</p>
 
   <figure class="shot"><img src="../img/shots/emberline_bridge.png" alt="EMBERLINE Bridge receiving all 16 tracks from the SP-16, shown as the 4 by 4 pads with level meters" width="980" height="700" loading="lazy"><figcaption>EMBERLINE Bridge receiving TRACKS: the master and all 16 tracks, laid out like the SP-16's pads.</figcaption></figure>
 
@@ -141,7 +141,7 @@ code { font: 500 15px var(--f-mono); }
   <h2>Questions</h2>
   <details><summary>The Mac says the app "is damaged and can't be opened"</summary><p>That was version 0.2.0. Download the version above. To keep an older copy working, run <code>xattr -cr "/Applications/EMBERLINE Bridge.app"</code> in Terminal once, then open it.</p></details>
   <details><summary>The pads stay dark (no audio arrives)</summary><p>Check that SEND is on and SEND TO names this computer, and that both are on the same network. If your computer has a firewall, allow EMBERLINE Bridge (it listens on UDP port 6980). Only one app can listen on that port at a time, so close Voicemeeter or another VBAN app first; the Bridge tells you when the port is busy.</p></details>
-  <details><summary>I hear gaps or clicks</summary><p>Get version 0.2.2 or newer: it fixes heavy crackling with TRACKS, when all 16 tracks are on. Then use a network cable if you can. On Wi-Fi, raise the receive buffer in the Bridge until the gaps stop.</p></details>
+  <details><summary>I hear gaps or clicks</summary><p>Get version 0.2.3 or newer: it fixes crackling when many tracks are on, above all on older computers. Then use a network cable if you can. On Wi-Fi, raise the receive buffer in the Bridge until the gaps stop.</p></details>
   <details><summary>How much delay does it add?</summary><p>The Bridge's receive buffer is 10 ms by default and shown in the app. Your audio device, any virtual cable and your DAW add their own on top.</p></details>
   <details><summary>It stopped sending after a while</summary><p>EMBERLINE goes quiet by itself after 20 minutes without sound and starts again with the first sound (UTILITY › NETWORK AUDIO › SLEEP WHEN SILENT). Set SEND to OFF to stop it completely.</p></details>
   <details><summary>Can I use other VBAN apps instead?</summary><p>Yes. EMBERLINE is standard VBAN, so Voicemeeter, VB-Audio Matrix and other VBAN receivers work too. The streams are named <code>SP16-MASTER</code>, <code>SP16-T01-04</code> to <code>SP16-T13-16</code> (four stereo tracks each) in TRACKS, and <code>SP16-OUTS</code> in OUTPUTS.</p></details>
